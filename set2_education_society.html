@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VSTEP Speaking Part 3 — Topic Development (education_society)</title>
+</head>
+<body style="margin:0; padding:0; background:#faf8f3; font-family: Georgia, 'Times New Roman', serif; color:#2b2924;">
+
+<div style="max-width:820px; margin:0 auto; padding:28px 20px 60px 20px;">
+
+  <!-- HEADER -->
+  <div style="margin-bottom:24px;">
+    <div style="display:inline-block; background:#f0e8f5; border:1px solid #c9a8e0; color:#6b3f8a; font-family: Arial, sans-serif; font-size:12px; letter-spacing:1px; text-transform:uppercase; padding:5px 12px; border-radius:20px; margin-bottom:14px;">VSTEP Speaking · Part 3</div>
+    <h1 style="font-size:27px; font-weight:normal; margin:0 0 8px 0; color:#1f1d19; line-height:1.3;">Topic Development</h1>
+    <p style="font-family: Arial, sans-serif; font-size:15px; color:#7a7568; line-height:1.6; margin:0;">Nắm vững khung T-E-E-C (T-E-E-C framework) để phát triển chủ đề lưu loát, mạch lạc trong <strong>2–3 phút</strong>. Bạn có <strong>1 phút chuẩn bị</strong> — hãy dùng gợi ý trong sơ đồ tư duy và ý kiến của chính mình.</p>
+  </div>
+
+  <!-- HOW THIS TASK WORKS -->
+  <div style="background:#fff8ec; border:1px solid #f0d8a0; border-radius:10px; padding:14px 18px; margin-bottom:22px;">
+    <div style="font-family: Arial, sans-serif; font-size:12px; color:#8a6820; font-weight:bold; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px;">Yêu cầu bài thi (Task requirements)</div>
+    <div style="display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px;">
+      <div style="font-family: Arial, sans-serif; font-size:13px; color:#6a5414; line-height:1.5; background:#fff; border-radius:7px; padding:10px 12px; border:1px solid #f0d8a0;">
+        <div style="font-weight:bold; margin-bottom:3px;">&#x23F1; Chuẩn bị (Prep time)</div>
+        <div>1 phút — ghi chú, dùng sơ đồ tư duy và ý riêng của bạn</div>
+      </div>
+      <div style="font-family: Arial, sans-serif; font-size:13px; color:#6a5414; line-height:1.5; background:#fff; border-radius:7px; padding:10px 12px; border:1px solid #f0d8a0;">
+        <div style="font-weight:bold; margin-bottom:3px;">&#x1F4AC; Trình bày (Topic presentation)</div>
+        <div>2–3 phút — phát triển chủ đề đầy đủ, mạch lạc</div>
+      </div>
+      <div style="font-family: Arial, sans-serif; font-size:13px; color:#6a5414; line-height:1.5; background:#fff; border-radius:7px; padding:10px 12px; border:1px solid #f0d8a0;">
+        <div style="font-weight:bold; margin-bottom:3px;">&#x1F4CB; Câu hỏi tiếp theo (Follow-up questions)</div>
+        <div>1–2 phút — 1–3 câu hỏi được cho sẵn liên quan đến chủ đề</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC SELECTOR -->
+  <div style="margin-bottom:20px;">
+    <div style="font-family: Arial, sans-serif; font-size:13px; color:#7a7568; margin-bottom:10px;">Chọn chủ đề luyện tập (Choose a topic)</div>
+    <div id="q-pills" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+  </div>
+
+  <!-- CURRENT TOPIC CARD -->
+  <div id="topic-card" style="background:#ffffff; border-radius:10px; border:1px solid #d8d0e8; padding:20px 22px; margin-bottom:24px;">
+    <!-- rendered by JS -->
+  </div>
+
+  <!-- FRAMEWORK STEPS -->
+  <div style="margin-bottom:20px;">
+    <div style="font-family: Arial, sans-serif; font-size:13px; color:#7a7568; margin-bottom:10px;">Khung T-E-E-C (T-E-E-C framework) — chạm vào từng bước để xem chi tiết</div>
+    <div id="fw-steps" style="display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:8px;"></div>
+  </div>
+
+  <!-- STEP DETAIL -->
+  <div id="step-detail" style="background:#ffffff; border:1px solid #e3dfd2; border-radius:10px; padding:18px 20px; margin-bottom:24px;"></div>
+
+  <!-- BAND SELECTOR -->
+  <div style="margin-bottom:20px;">
+    <div style="font-family: Arial, sans-serif; font-size:13px; color:#7a7568; margin-bottom:10px;">So sánh chất lượng câu trả lời (Compare answer quality)</div>
+    <div id="band-tabs" style="display:flex; gap:8px;"></div>
+  </div>
+
+  <!-- FULL ANSWER -->
+  <div style="margin-bottom:24px;">
+    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+      <div id="fa-label" style="font-family: Arial, sans-serif; font-size:13px; color:#7a7568;"></div>
+      <button onclick="toggleHighlight()" style="font-family: Arial, sans-serif; font-size:13px; padding:6px 12px; border:1px solid #d8d4c8; border-radius:6px; background:#f0ede4; color:#544f44; cursor:pointer;">Bật/tắt màu (Toggle colors)</button>
+    </div>
+    <div id="fa-text" style="background:#ffffff; border:1px solid #e3dfd2; border-radius:10px; padding:18px 20px; font-size:16px; line-height:1.9;"></div>
+    <div id="fa-legend" style="display:flex; flex-wrap:wrap; gap:14px; margin-top:12px; font-family: Arial, sans-serif;">
+      <div style="display:flex; align-items:center; gap:6px; font-size:12px; color:#7a7568;"><span style="width:11px; height:11px; border-radius:3px; background:#e3eef7; display:inline-block;"></span>T — Topic statement (lập trường + 3 ý)</div>
+      <div style="display:flex; align-items:center; gap:6px; font-size:12px; color:#7a7568;"><span style="width:11px; height:11px; border-radius:3px; background:#e8f0db; display:inline-block;"></span>P1 — Point 1 (ý thứ nhất)</div>
+      <div style="display:flex; align-items:center; gap:6px; font-size:12px; color:#7a7568;"><span style="width:11px; height:11px; border-radius:3px; background:#f5e9d0; display:inline-block;"></span>P2 — Point 2 (ý thứ hai)</div>
+      <div style="display:flex; align-items:center; gap:6px; font-size:12px; color:#7a7568;"><span style="width:11px; height:11px; border-radius:3px; background:#f0e8f5; display:inline-block;"></span>P3 — Point 3 (ý thứ ba)</div>
+      <div style="display:flex; align-items:center; gap:6px; font-size:12px; color:#7a7568;"><span style="width:11px; height:11px; border-radius:3px; background:#f5ece3; display:inline-block;"></span>C — Conclusion (kết luận/quan điểm cá nhân)</div>
+    </div>
+    <div id="band5-note" style="display:none; margin-top:12px; background:#faf1ea; border:1px solid #ecd9c8; border-radius:8px; padding:12px 14px;">
+      <div style="font-family: Arial, sans-serif; font-size:12px; color:#9a6a3a; font-weight:bold; margin-bottom:4px;">Vì sao điểm thấp hơn (Why this scores lower)</div>
+      <div id="band5-note-text" style="font-family: Arial, sans-serif; font-size:13px; color:#7a6354; line-height:1.6; white-space: pre-wrap;"></div>
+    </div>
+  </div>
+
+  <!-- SCORE COMPARISON -->
+  <div id="score-compare" style="margin-bottom:24px;"></div>
+
+  <!-- TIPS -->
+  <div style="margin-bottom:24px;">
+    <div style="font-family: Arial, sans-serif; font-size:13px; color:#7a7568; margin-bottom:10px;">Chiến lược đạt B2 (6.0–8.0) (B2 strategies for topic development)</div>
+    <div style="display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px;">
+      <div style="background:#ffffff; border:1px solid #e3dfd2; border-radius:8px; padding:14px;">
+        <div style="font-family: Arial, sans-serif; font-size:14px; font-weight:bold; color:#1f1d19; margin-bottom:5px;">Nói như đang nói chuyện, không như đang viết (Speak, don't write)</div>
+        <div style="font-family: Arial, sans-serif; font-size:13px; color:#7a7568; line-height:1.6;">Dùng ngôn ngữ tự nhiên: <em>"Like...", "Honestly...", "The thing is...", "you know?"</em>. Những từ này không làm điểm giảm — chúng giúp bài nói nghe tự nhiên và lưu loát hơn.</div>
+      </div>
+      <div style="background:#ffffff; border:1px solid #e3dfd2; border-radius:8px; padding:14px;">
+        <div style="font-family: Arial, sans-serif; font-size:14px; font-weight:bold; color:#1f1d19; margin-bottom:5px;">Dùng ví dụ từ cuộc sống của bạn (Use your own life as examples)</div>
+        <div style="font-family: Arial, sans-serif; font-size:13px; color:#7a7568; line-height:1.6;"><em>"I actually know someone who..."</em> hoặc <em>"I remember when..."</em> luôn nghe thuyết phục hơn ví dụ chung chung. Giám khảo muốn nghe bạn nói, không phải đọc bài mẫu.</div>
+      </div>
+      <div style="background:#ffffff; border:1px solid #e3dfd2; border-radius:8px; padding:14px;">
+        <div style="font-family: Arial, sans-serif; font-size:14px; font-weight:bold; color:#1f1d19; margin-bottom:5px;">Câu ngắn vẫn ổn — miễn là có liên kết (Short sentences are fine — link them well)</div>
+        <div style="font-family: Arial, sans-serif; font-size:13px; color:#7a7568; line-height:1.6;">Không cần câu dài phức tạp. Câu ngắn liên kết tốt bằng <em>"And...", "But...", "Because...", "So..."</em> nghe tự nhiên và rõ ràng hơn một câu dài rối.</div>
+      </div>
+      <div style="background:#ffffff; border:1px solid #e3dfd2; border-radius:8px; padding:14px;">
+        <div style="font-family: Arial, sans-serif; font-size:14px; font-weight:bold; color:#1f1d19; margin-bottom:5px;">Kết thúc rõ ràng — đừng để câu bị cắt ngang (Land the ending clearly)</div>
+        <div style="font-family: Arial, sans-serif; font-size:13px; color:#7a7568; line-height:1.6;">Một câu kết đơn giản như <em>"So yeah, that's why I think..."</em> là đủ. Điều quan trọng là bài nói nghe hoàn chỉnh — không phải bị dừng lại giữa chừng khi hết giờ.</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="font-family: Arial, sans-serif; font-size:12px; color:#a39d8e; text-align:center; padding-top:10px; border-top:1px solid #e3dfd2;">VSTEP Speaking Part 3 Practice Tool — set2_education_society</div>
+
+</div>
+
+<script>
+var TOPICS = [
+  {
+    id: 0, label: "Studying abroad", mindmap_centre: "STUDYING ABROAD",
+    statement: "Topic: Students should be encouraged to study abroad.",
+    mindmap: ["Gaining independence", "Experiencing new cultures", "Improving language skills"],
+    followup: ["How common is it for Vietnamese students to study abroad?","What are the biggest challenges for students living overseas?","Do you think studying abroad is worth the cost?"]
+  },
+  {
+    id: 1, label: "University education", mindmap_centre: "UNIVERSITY",
+    statement: "Topic: A university degree is essential for success in life.",
+    mindmap: ["Broader career options", "Developing critical thinking", "Building a social network"],
+    followup: ["How important is a university degree in Vietnam's job market today?","Do you think vocational training is a good alternative to university?","What can universities do to better prepare students for work?"]
+  },
+  {
+    id: 2, label: "Teachers' role", mindmap_centre: "TEACHERS",
+    statement: "Topic: Teachers play the most important role in a child's education.",
+    mindmap: ["Inspiring curiosity", "Building character", "Providing guidance"],
+    followup: ["What qualities make a great teacher in your view?","How has the role of teachers changed with technology?","Do you think parents or teachers have more influence on a child's development?"]
+  },
+  {
+    id: 3, label: "Volunteering", mindmap_centre: "VOLUNTEERING",
+    statement: "Topic: Young people should spend time doing voluntary work.",
+    mindmap: ["Helping the community", "Developing empathy", "Gaining work experience"],
+    followup: ["Is volunteering popular among young people in Vietnam?","What kinds of voluntary work do people in your area do?","Should volunteering be made compulsory for students?"]
+  },
+  {
+    id: 4, label: "Women in leadership", mindmap_centre: "WOMEN IN LEADERSHIP",
+    statement: "Topic: More women should be encouraged to take on leadership roles.",
+    mindmap: ["Diverse perspectives", "Equal opportunities", "Role models for girls"],
+    followup: ["How well-represented are women in leadership positions in Vietnam?","What barriers do women still face in reaching senior roles?","What can organisations do to promote gender equality at work?"]
+  },
+  {
+    id: 5, label: "Cultural preservation", mindmap_centre: "CULTURE",
+    statement: "Topic: It is important to preserve traditional culture in modern society.",
+    mindmap: ["Maintaining national identity", "Passing down values", "Attracting tourism"],
+    followup: ["Which aspects of Vietnamese culture do you think are most at risk of disappearing?","How can young people be encouraged to value traditional culture?","Do you think globalisation has had a positive or negative effect on local cultures?"]
+  },
+  {
+    id: 6, label: "Gap year", mindmap_centre: "GAP YEAR",
+    statement: "Topic: Taking a gap year before university can be beneficial for young people.",
+    mindmap: ["Building life skills", "Gaining clarity on goals", "Reducing burnout"],
+    followup: ["Is taking a gap year common in Vietnam?","What would you do if you had a year free between school and university?","What are the risks of taking a gap year?"]
+  },
+  {
+    id: 7, label: "Immigration", mindmap_centre: "IMMIGRATION",
+    statement: "Topic: Immigration has more benefits than drawbacks for a country.",
+    mindmap: ["Filling labour shortages", "Cultural enrichment", "Economic contribution"],
+    followup: ["Has immigration had a noticeable impact on Vietnam?","What challenges do immigrants typically face in a new country?","Do you think countries should have stricter or more open immigration policies?"]
+  }
+];
+
+var FRAMEWORK = [
+  {
+    num: "T", name: "Topic statement", tag: "state position + name all 3 points",
+    purpose: "Mở đầu bằng một câu nêu rõ lập trường và giới thiệu luôn cả 3 ý từ sơ đồ tư duy. Không cần câu văn hoa — chỉ cần nói thẳng bạn nghĩ gì và bài nói sẽ đi theo 3 hướng nào.",
+    phrases: ["Honestly, I think… and there are three reasons: …, …, and …", "Yeah, for me it comes down to three things: …, …, and …", "I'd say… — and the case for that covers …, …, and …", "I think… and it shows up in three ways: …, …, and …"],
+    key: "seg1", color: "#e3eef7", textColor: "#2f6e9e"
+  },
+  {
+    num: "P1", name: "Point 1", tag: "develop first mind map idea",
+    purpose: "Phát triển đầy đủ ý thứ nhất từ sơ đồ tư duy. Không chỉ nhắc lại — hãy giải thích, đưa ví dụ cụ thể, và nói rõ tại sao ý này quan trọng.",
+    phrases: ["The first thing — … — is probably the most …", "Starting with …: …", "On the … side: …", "Take … first. …", "… is the most immediate one, actually. …"],
+    key: "seg2", color: "#e8f0db", textColor: "#4a6030"
+  },
+  {
+    num: "P2", name: "Point 2", tag: "develop second mind map idea",
+    purpose: "Phát triển đầy đủ ý thứ hai. Dùng connector để chuyển ý tự nhiên. Mỗi ý nên có giải thích hoặc ví dụ riêng — không dùng lại ví dụ từ P1.",
+    phrases: ["And then there's …, which I think is equally important.", "The … piece is where it gets interesting.", "… is the second reason, and it's …", "Moving on to …: …", "Then … — and this one's …"],
+    key: "seg3", color: "#f5e9d0", textColor: "#7a5a1f"
+  },
+  {
+    num: "P3", name: "Point 3", tag: "develop third mind map idea",
+    purpose: "Phát triển đầy đủ ý thứ ba. Đây thường là ý ít rõ ràng nhất — hãy giải thích rõ tại sao nó quan trọng không kém hai ý trên.",
+    phrases: ["And finally, …", "The third thing — and maybe the most overlooked — is …", "… rounds it out.", "Last but not least, …", "And … completes the picture because …"],
+    key: "seg4", color: "#f0e8f5", textColor: "#6b3f8a"
+  },
+  {
+    num: "C", name: "Conclusion", tag: "wrap up with your personal view",
+    purpose: "Kết thúc ngắn gọn bằng quan điểm cá nhân. Không cần tóm tắt lại cả 3 ý — chỉ cần một câu kết tự nhiên để bài nói nghe hoàn chỉnh.",
+    phrases: ["So yeah, for me …", "So overall, I'd say …", "At the end of the day, …", "So personally, …", "I guess the bottom line is …"],
+    key: "seg5", color: "#f5ece3", textColor: "#8a4a20"
+  }
+];
+
+var ANSWERS_B1 = {};
+ANSWERS_B1[0] = {
+  seg1: "I think students should be encouraged to study abroad because it give them three important benefit: they become more independent, they experience new culture, and their language skill improve a lot.",
+  seg2: " First, living alone in other country make students more independent. They must cook, clean, manage money, and solve problem by themselves. They learn to take care of themselves without parent help.",
+  seg3: " Second, they can experience different culture. They can see how people in other country live, what they eat, and what they believe. This help them become more open-minded.",
+  seg4: " Third, their language skill improve very fast. When they are surrounded by foreign language every day, they practice all the time without realising it. They become much more fluent.",
+  seg5: " So I think studying abroad is very good experience for young people if they have the chance.",
+  note: "B1",
+  note_b1: `Phân tích chi tiết lỗi ngữ pháp & Cách cải thiện của bài nói B1:
+
+1. Lỗi Số nhiều & Danh từ đếm được (Noun Plurals & Countability):
+- "three important benefit" -> "three important benefits" (Sau số đếm lớn hơn 1 phải dùng danh từ số nhiều).
+- "experience new culture" / "experience different culture" -> "experience new cultures" / "experience different cultures" (Cần dùng số nhiều để chỉ sự đa dạng của các nền văn hóa).
+- "their language skill improve" -> "their language skills improve" (Kỹ năng ngôn ngữ nói chung dùng dạng số nhiều "skills").
+- "in other country" -> "in another country" hoặc "in other countries" ("country" là danh từ đếm được số ít, đứng sau "other" phải ở dạng số nhiều).
+- "solve problem" -> "solve problems" (Giải quyết các vấn đề nói chung cần chia số nhiều).
+- "surrounded by foreign language" -> "surrounded by a foreign language" hoặc "foreign languages" (Thiếu mạo từ).
+- "is very good experience" -> "is a very good experience" (Cần mạo từ "a" trước danh từ đếm được số ít "experience").
+
+2. Lỗi Hòa hợp Chủ ngữ - Động từ (Subject-Verb Agreement):
+- "it give them" -> "it gives them" (Chủ ngữ "it" ngôi thứ ba số ít, động từ chia "gives").
+- "living alone... make" -> "living alone... makes" (Danh động từ V-ing làm chủ ngữ số ít, động từ chia "makes").
+- "This help" -> "This helps" (Chủ ngữ "This" số ít, động từ chia "helps").
+
+3. Lỗi Sở hữu cách (Possessive Noun):
+- "without parent help" -> "without parents' help" hoặc "without their parents' help" (Cần sở hữu cách biểu thị sự giúp đỡ của cha mẹ).
+
+4. Nhận xét học thuật: Lối hành văn bị lặp cấu trúc "they + verb" rất đơn giản, thiếu các liên từ phụ thuộc phức tạp (complex connectors) và từ đệm tự nhiên của văn nói. Các ý giải thích chỉ ở mức liệt kê bề nổi, chưa đào sâu phân tích bằng các ví dụ thực tiễn hay số liệu.`,
+  note_c1: "So với C1: C1 có ví dụ cụ thể (người bạn ở Hà Lan), phân tích tại sao cultural immersion quan trọng, và giải thích language acquisition theo cơ chế 'thinking in it'."
+};
+
+ANSWERS_B1[1] = {
+  seg1: "I think university degree is very important for success because it open three opportunity for student: more career choice, better thinking skill, and good social network.",
+  seg2: " First, degree give student more career choice. Many job require degree as minimum qualification. Without degree, student cannot apply for many important position in company or government.",
+  seg3: " Second, university help student develop critical thinking. They learn to analyse problem, research information, and form their own opinion. This skill is useful in every kind of job.",
+  seg4: " Third, student can build social network at university. They make friend with classmate and professor who can help them in future career. These connection are very valuable.",
+  seg5: " So I believe going to university is still very important for most young people today.",
+  note: "B1",
+  note_b1: `Phân tích chi tiết lỗi ngữ pháp & Cách cải thiện của bài nói B1:
+
+1. Lỗi Số nhiều & Danh từ đếm được (Noun Plurals & Countability):
+- "university degree is" -> "a university degree is" (Danh từ đếm được số ít cần mạo từ "a").
+- "it open three opportunity" -> "it opens three opportunities" (Sau số đếm "three" phải là danh từ số nhiều "opportunities").
+- "for student" -> "for students" (Chỉ đối tượng học sinh nói chung phải dùng số nhiều).
+- "more career choice" -> "more career choices" (Danh từ sau "more" đếm được phải dùng số nhiều).
+- "better thinking skill" -> "better thinking skills" (Kỹ năng suy nghĩ nói chung cần chia số nhiều).
+- "good social network" -> "a good social network" (Thiếu mạo từ "a").
+- "degree give student" -> "degrees give students" hoặc "a degree gives students".
+- "Many job require degree" -> "Many jobs require a degree" (Sau "many" dùng danh từ số nhiều "jobs", thiếu mạo từ "a" trước "degree").
+- "Without degree" -> "Without a degree" (Thiếu mạo từ "a").
+- "important position in company" -> "important positions in companies" (Cần số nhiều cho cả "positions" và "companies" để khái quát hóa).
+- "analyse problem" -> "analyse problems" (Giải quyết vấn đề nói chung).
+- "form their own opinion" -> "form their own opinions" (Chủ ngữ "their" số nhiều tương ứng danh từ số nhiều "opinions").
+- "make friend with classmate and professor" -> "make friends with classmates and professors" (Collocation đúng: "make friends with classmates").
+- "in future career" -> "in their future careers" (Thiếu tính từ sở hữu và dạng số nhiều tương ứng chủ ngữ "they").
+- "These connection are" -> "These connections are" (Tính từ chỉ định "These" đi với danh từ số nhiều "connections").
+
+2. Lỗi Hòa hợp Chủ ngữ - Động từ (Subject-Verb Agreement):
+- "it open" -> "it opens" (Chủ ngữ "it" yêu cầu động từ thêm "s").
+- "university help" -> "university helps" (Chủ ngữ "university" ngôi thứ ba số ít, động từ chia "helps").
+
+3. Nhận xét học thuật: Người nói gặp lỗi hệ thống nghiêm trọng về mạo từ và số nhiều của danh từ đếm được chỉ đối tượng chung (generalization). Vốn từ vựng tương đối đơn điệu và cấu trúc câu lặp đi lặp lại dạng đơn giản.`,
+  note_c1: "So với C1: C1 phân tích credential như 'filter and proxy', giải thích tại sao network quan trọng ('intense, formative period'), và câu kết cân bằng — không tuyệt đối."
+};
+
+ANSWERS_B1[2] = {
+  seg1: "I think teachers play the most important role in education because they inspire students, they help build student character, and they provide personal guidance that student need.",
+  seg2: " First, good teacher can inspire student to love learning. When teacher is enthusiastic about subject, student feel excited too. A passionate teacher can change how student feel about school.",
+  seg3: " Second, teacher help build student character. They teach student to be honest, responsible, and work hard. These value are as important as academic knowledge.",
+  seg4: " Third, teacher provide personal guidance. They notice when student struggle and give advice. They help student choose right path in study and in life.",
+  seg5: " So I believe teacher is still most important person in education even with technology today.",
+  note: "B1",
+  note_b1: `Phân tích chi tiết lỗi ngữ pháp & Cách cải thiện của bài nói B1:
+
+1. Lỗi Số nhiều & Danh từ đếm được (Noun Plurals & Countability):
+- "build student character" -> "build students' character" (Cần sở hữu cách số nhiều "students'").
+- "guidance that student need" -> "guidance that students need" (Học sinh nói chung phải dùng số nhiều "students").
+- "good teacher can inspire student" -> "good teachers can inspire students" (Nên dùng danh từ số nhiều để chỉ chung).
+- "When teacher is enthusiastic... student feel" -> "When a teacher is enthusiastic... students feel" (Thiếu mạo từ "a" trước "teacher" và "subject", "students" số nhiều).
+- "how student feel" -> "how students feel" (Dùng số nhiều chỉ chung học sinh).
+- "teach student to be" -> "teach students to be" (Dùng số nhiều "students").
+- "These value are" -> "These values are" (Từ chỉ định "These" đi với danh từ số nhiều "values").
+- "when student struggle" -> "when students struggle" (Chỉ chung học sinh số nhiều).
+- "help student choose right path" -> "help students choose the right path" (Học sinh số nhiều "students", mạo từ xác định "the" bắt buộc đi trước "right path").
+- "teacher is still most important person" -> "teachers are still the most important people" (Thiếu mạo từ xác định "the" trước cấu trúc so sánh nhất "most important", chuyển danh từ sang số nhiều).
+
+2. Lỗi Hòa hợp Chủ ngữ - Động từ (Subject-Verb Agreement):
+- "teacher help" -> "teachers help" hoặc "a teacher helps".
+- "teacher provide" -> "teachers provide" hoặc "a teacher provides".
+
+3. Lỗi Từ loại và Trực quan diễn đạt (Word Form & Parallelism):
+- "be honest, responsible, and work hard" -> "be honest, responsible, and hard-working" (Cần đồng dạng tính từ sau động từ liên kết "be").
+
+4. Nhận xét học thuật: Bài nói mắc lỗi hệ thống về việc lạm dụng danh từ số ít không có mạo từ cho "teacher" và "student". Vốn từ vựng nghèo nàn, cấu trúc lập luận phẳng và thiếu các liên kết mang tính biện chứng hay ví dụ cụ thể.`,
+  note_c1: "So với C1: C1 có ví dụ cá nhân sinh động (teacher who was 'contagious'), phân tích tại sao character-building là 'quiet', và giải thích tại sao guidance là human skill."
+};
+
+ANSWERS_B1[3] = {
+  seg1: "I think young people should spend time doing voluntary work because it help the community, it develop empathy, and it give them useful work experience.",
+  seg2: " First, volunteering help the community. Volunteer can help poor people, clean environment, or teach children who do not have good education. This make society better.",
+  seg3: " Second, volunteering develop empathy. When you work with people who have difficulty in life, you understand their problem better. You become more kind and patient.",
+  seg4: " Third, volunteering give young people work experience. They learn how to communicate, work in team, and manage task. These skill are very useful for future job.",
+  seg5: " So I think all young people should try volunteering at least once in their life.",
+  note: "B1",
+  note_b1: `Phân tích chi tiết lỗi ngữ pháp & Cách cải thiện của bài nói B1:
+
+1. Lỗi Số nhiều & Danh từ đếm được (Noun Plurals & Countability):
+- "Volunteer can help" -> "Volunteers can help" (Tình nguyện viên nói chung cần dùng số nhiều).
+- "clean environment" -> "clean the environment" (Môi trường sống tự nhiên luôn đi kèm mạo từ xác định "the").
+- "do not have good education" -> "do not have a good education" (Thiếu mạo từ "a" trước cụm danh từ đếm được số ít).
+- "people who have difficulty" -> "people who have difficulties" hoặc "face difficulties" (Dùng danh từ số nhiều để chỉ các khó khăn).
+- "understand their problem" -> "understand their problems" (Chủ ngữ "their" số nhiều tương ứng danh từ số nhiều "problems").
+- "work in team" -> "work in a team" hoặc "work in teams" (Thiếu mạo từ hoặc số nhiều trong collocation).
+- "manage task" -> "manage tasks" (Nhiệm vụ nói chung cần dùng số nhiều "tasks").
+- "These skill are" -> "These skills are" (Từ chỉ định "These" bắt buộc đi với danh từ số nhiều "skills").
+- "for future job" -> "for their future jobs" (Công việc đếm được phải dùng số nhiều hoặc mạo từ).
+- "once in their life" -> "once in their lives" (Chủ ngữ "young people" số nhiều tương ứng "lives" số nhiều).
+
+2. Lỗi Hòa hợp Chủ ngữ - Động từ (Subject-Verb Agreement):
+- "it help" -> "it helps" (Chủ ngữ "it" ngôi thứ ba số ít, động từ chia "helps").
+- "it develop" -> "it develops" (Động từ chia "develops").
+- "it give" -> "it gives" (Động từ chia "gives").
+- "volunteering help" -> "volunteering helps" (Danh động từ V-ing làm chủ ngữ số ít).
+- "This make" -> "This makes" (Chủ ngữ chỉ định "This" số ít).
+- "volunteering develop" -> "volunteering develops" (Chủ ngữ V-ing số ít).
+- "volunteering give" -> "volunteering gives" (Chủ ngữ V-ing số ít).
+
+3. Nhận xét học thuật: Lập luận có tính liệt kê nông, thiếu sự kết nối logic sâu rộng giữa các luận điểm. Sử dụng lặp lại danh động từ "volunteering" làm chủ ngữ liên tục, mắc nhiều lỗi về sự hòa hợp chủ-vị và đuôi danh từ số nhiều.`,
+  note_c1: "So với C1: C1 có ví dụ từ trải nghiệm NGO cụ thể, phân tích tại sao empathy từ experience khác với empathy từ sách, và câu kết có lập trường về mandatory volunteering."
+};
+
+ANSWERS_B1[4] = {
+  seg1: "I think more women should be in leadership position because it bring diverse perspective, it create equal opportunity, and it give young girl positive role model.",
+  seg2: " First, women bring different perspective to leadership. They think about problem in different way from men. This diversity help team make better decision.",
+  seg3: " Second, having more women in leadership create equal opportunity. Everyone deserve chance to lead, not only men. Company should choose leader based on ability, not gender.",
+  seg4: " Third, successful women in leadership are role model for young girl. When girl see women in high position, they believe they can also achieve the same in future.",
+  seg5: " So I think company and government should work harder to promote more women into leadership role.",
+  note: "B1",
+  note_b1: `Phân tích chi tiết lỗi ngữ pháp & Cách cải thiện của bài nói B1:
+
+1. Lỗi Số nhiều & Danh từ đếm được (Noun Plurals & Countability):
+- "in leadership position" -> "in leadership positions" (Nhiều vị trí lãnh đạo nói chung phải chia số nhiều).
+- "bring diverse perspective" -> "brings diverse perspectives" (Sau "diverse" là danh từ đếm được số nhiều "perspectives").
+- "create equal opportunity" -> "creates equal opportunities" (Cơ hội nói chung nên dùng dạng số nhiều "opportunities").
+- "give young girl positive role model" -> "gives young girls positive role models" (Bé gái nói chung "girls", hình mẫu "role models" đều phải số nhiều).
+- "bring different perspective" -> "bring different perspectives" (Danh từ số nhiều).
+- "think about problem" -> "think about problems" (Các vấn đề nói chung số nhiều "problems").
+- "in different way" -> "in different ways" hoặc "in a different way" (Thiếu mạo từ hoặc số nhiều).
+- "help team make" -> "helps teams make" hoặc "helps the team make" (Thiếu mạo từ xác định "the" trước "team").
+- "make better decision" -> "make better decisions" (Đưa ra quyết định nói chung phải dùng số nhiều "decisions").
+- "deserve chance" -> "deserves a chance" (Thiếu mạo từ "a" trước danh từ đếm được số ít "chance").
+- "Company should" -> "Companies should" (Chỉ chung các công ty số nhiều "companies").
+- "choose leader" -> "choose leaders" (Chọn các nhà lãnh đạo nói chung "leaders").
+- "are role model" -> "are role models" (Chủ ngữ "women" số nhiều, danh từ bổ ngữ phải số nhiều "role models").
+- "for young girl" -> "for young girls" (Danh từ số nhiều).
+- "When girl see" -> "When girls see" (Bé gái nói chung dùng số nhiều "girls").
+- "women in high position" -> "women in high positions" (Vị trí cao nói chung số nhiều "positions").
+- "achieve the same in future" -> "achieve the same in the future" (Luôn dùng "in the future" có mạo từ xác định "the").
+- "into leadership role" -> "into leadership roles" (Nên dùng số nhiều "roles").
+
+2. Lỗi Hòa hợp Chủ ngữ - Động từ (Subject-Verb Agreement):
+- "it bring" -> "it brings" (Chủ ngữ "it" yêu cầu động từ thêm "s").
+- "it create" -> "it creates" (Động từ chia "creates").
+- "it give" -> "it gives" (Động từ chia "gives").
+- "diversity help" -> "diversity helps" (Danh từ không đếm được "diversity" là chủ ngữ số ít).
+- "having more... create" -> "having more... creates" (Cụm chủ ngữ V-ing "having..." tính là số ít).
+- "Everyone deserve" -> "Everyone deserves" (Đại từ bất định "Everyone" luôn làm chủ ngữ số ít, động từ phải thêm "s").
+
+3. Nhận xét học thuật: Bài nói mắc lỗi hệ thống nghiêm trọng về việc bỏ quên mạo từ và đuôi số nhiều của danh từ đếm được. Lập luận còn hời hợt, chưa chứng minh được tại sao sự đa dạng góc nhìn lại mang đến quyết định tốt hơn cho doanh nghiệp.`,
+  note_c1: "So với C1: C1 dùng research để hỗ trợ diverse perspectives, giải thích cơ chế của role model effect ('expands what she thinks is possible'), và câu kết có lập trường thực dụng."
+};
+
+ANSWERS_B1[5] = {
+  seg1: "I think we should preserve traditional culture because it maintain our national identity, it pass down important value to next generation, and it attract tourist to our country.",
+  seg2: " First, traditional culture help maintain national identity. Culture show who we are as a people. Our festival, music, and tradition make Vietnamese people different from other nation.",
+  seg3: " Second, culture pass down important value. Through traditional festival and custom, young people learn to respect elder, love family, and be proud of their country.",
+  seg4: " Third, traditional culture attract tourist. Many visitor come to Vietnam to see traditional dance, craft, and food. This bring money to local community and help economy.",
+  seg5: " So I believe everyone should try to learn about and participate in traditional culture to keep it alive.",
+  note: "B1",
+  note_b1: `Phân tích chi tiết lỗi ngữ pháp & Cách cải thiện của bài nói B1:
+
+1. Lỗi Số nhiều & Danh từ đếm được (Noun Plurals & Countability):
+- "pass down important value" -> "passes down important values" (Các giá trị văn hóa nói chung cần chia số nhiều "values").
+- "to next generation" -> "to the next generation" hoặc "to future generations" (Cần mạo từ xác định "the" trước "next generation").
+- "attract tourist" -> "attracts tourists" (Khách du lịch nói chung cần dùng số nhiều "tourists").
+- "Our festival... and tradition make" -> "Our festivals... and traditions make" (Danh từ "festivals" and "traditions" đếm được nói chung phải ở số nhiều).
+- "different from other nation" -> "different from other nations" (Danh từ đếm được đi sau "other" phải ở dạng số nhiều "nations").
+- "Through traditional festival and custom" -> "Through traditional festivals and customs" (Các lễ hội và phong tục nói chung cần dùng dạng số nhiều).
+- "respect elder" -> "respect elders" hoặc "respect their elders" (Kính trọng người lớn tuổi nói chung cần chia số nhiều "elders").
+- "love family" -> "love their families" (Thể hiện tình cảm gia đình cần có tính từ sở hữu và số nhiều).
+- "Many visitor come" -> "Many visitors come" (Sau từ chỉ số lượng "many" bắt buộc là danh từ số nhiều "visitors").
+- "see traditional dance, craft" -> "see traditional dances, crafts" (Nên dùng số nhiều chỉ các điệu múa và sản phẩm thủ công nghệ thuật).
+- "bring money to local community" -> "brings money to local communities" (Nên dùng số nhiều cho các cộng đồng địa phương "communities").
+- "help economy" -> "helps the economy" (Cần mạo từ xác định "the" trước "economy").
+
+2. Lỗi Hòa hợp Chủ ngữ - Động từ (Subject-Verb Agreement):
+- "it maintain" -> "it maintains" (Chủ ngữ "it" ngôi thứ ba số ít, động từ thêm "s").
+- "it pass down" -> "it passes down" (Động từ chia "passes").
+- "it attract" -> "it attracts" (Động từ chia "attracts").
+- "traditional culture help" -> "traditional culture helps" (Chủ ngữ "culture" không đếm được/số ít, động từ chia "helps").
+- "Culture show" -> "Culture shows" (Chủ ngữ số ít, động từ chia "shows").
+- "culture pass down" -> "culture passes down" (Động từ chia "passes").
+- "traditional culture attract" -> "traditional culture attracts" (Động từ chia "attracts").
+- "This bring" / "help economy" -> "This brings" / "helps the economy" (Chủ ngữ chỉ định "This" số ít cần động từ chia thêm "s").
+
+3. Nhận xét học thuật: Lỗi chia động từ cho chủ ngữ số ít ngôi thứ ba lặp lại liên tục. Người nói lạm dụng lối dịch từ tiếng Việt, bỏ qua mạo từ xác định và đuôi số nhiều của danh từ đếm được, làm giảm đáng kể điểm tiêu chí ngữ pháp.`,
+  note_c1: "So với C1: C1 dùng ví dụ Tết để giải thích identity mechanism, phân biệt 'participation' và 'instruction' cho values, và cảnh báo về tourism-driven preservation."
+};
+
+ANSWERS_B1[6] = {
+  seg1: "I think taking gap year before university can be beneficial because it help student build life skill, it give them clarity about their goal, and it reduce burnout from too much studying.",
+  seg2: " First, gap year help student build life skill. When they travel or work, they learn to manage money, cook, and solve problem in real situation. These are skill that school do not teach.",
+  seg3: " Second, gap year give student clarity about their goal. When they take time to explore, they understand better what they want to study and what career they want in future.",
+  seg4: " Third, gap year help reduce burnout. After 12 year of studying, student need rest and recovery. Gap year give them time to relax before they start difficult university study.",
+  seg5: " So I think gap year is good idea for student who want to prepare themselves better for university life.",
+  note: "B1",
+  note_b1: `Phân tích chi tiết lỗi ngữ pháp & Cách cải thiện của bài nói B1:
+
+1. Lỗi Số nhiều & Danh từ đếm được (Noun Plurals & Countability):
+- "taking gap year" -> "taking a gap year" (Thiếu mạo từ "a" trước danh từ đếm được số ít "gap year").
+- "it help student" -> "it helps students" (Nên dùng danh từ số nhiều "students" để chỉ chung học sinh).
+- "build life skill" -> "build life skills" (Kỹ năng sống nói chung dùng dạng số nhiều "skills").
+- "about their goal" -> "about their goals" (Chủ ngữ "their" số nhiều tương ứng danh từ số nhiều "goals").
+- "gap year help student" -> "a gap year helps students".
+- "solve problem" -> "solve problems" (Giải quyết vấn đề nói chung số nhiều "problems").
+- "in real situation" -> "in real situations" (Tình huống thực tế nói chung số nhiều "situations").
+- "These are skill" -> "These are skills" (Từ chỉ định số nhiều "These are" yêu cầu danh từ bổ ngữ số nhiều "skills").
+- "that school do not teach" -> "that schools do not teach" (Trường học nói chung số nhiều "schools").
+- "in future" -> "in the future" (Phải có mạo từ xác định "the").
+- "After 12 year of studying" -> "After 12 years of studying" (Sau số đếm 12 phải dùng danh từ số nhiều "years").
+- "student need rest" -> "students need rest" (Học sinh nói chung số nhiều "students").
+- "Gap year give them" -> "A gap year gives them" (Cần mạo từ "a" và động từ chia thêm "s").
+- "university study" -> "university studies" (Việc học tập đại học thường dùng ở dạng số nhiều "studies").
+- "is good idea" -> "is a good idea" (Cần mạo từ "a" trước danh từ "idea").
+- "for student who" -> "for students who" (Danh từ số nhiều chỉ đối tượng chung).
+
+2. Lỗi Hòa hợp Chủ ngữ - Động từ (Subject-Verb Agreement):
+- "it help" -> "it helps" (Chủ ngữ "it" yêu cầu động từ thêm "s").
+- "it give" -> "it gives" (Động từ chia "gives").
+- "it reduce" -> "it reduces" (Động từ ngôi thứ ba số ít chia "reduces").
+- "gap year help" -> "a gap year helps".
+- "school do not teach" -> "schools do not teach".
+
+3. Nhận xét học thuật: Người nói mắc lỗi nghiêm trọng và lặp lại liên tục về việc thiếu mạo từ "a" trước "gap year", "good idea", và thiếu đuôi số nhiều cho các danh từ đếm được. Vốn từ vựng tương đối đơn giản, thiếu tính liên kết tự nhiên.`,
+  note_c1: "So với C1: C1 có ví dụ người bạn cụ thể, phân tích tại sao clarity quan trọng cho university experience, và giải thích burnout như 'strategic recovery'."
+};
+
+ANSWERS_B1[7] = {
+  seg1: "I think immigration have more benefit than problem for a country because it fill labour shortage, it enrich the culture, and immigrant also make important economic contribution.",
+  seg2: " First, immigrant fill labour shortage. In many country, there are job that local people do not want to do or there are not enough worker. Immigrant fill these important position.",
+  seg3: " Second, immigrant bring cultural enrichment. They bring their food, music, festival, and tradition. This make the country more interesting and diverse for everyone.",
+  seg4: " Third, immigrant contribute to economy. They pay tax, start business, and create job. Many immigrant work very hard and help country become more prosperous.",
+  seg5: " So I believe country should welcome immigrant and help them integrate into society.",
+  note: "B1",
+  note_b1: `Phân tích chi tiết lỗi ngữ pháp & Cách cải thiện của bài nói B1:
+
+1. Lỗi Số nhiều & Danh từ đếm được (Noun Plurals & Countability):
+- "more benefit than problem" -> "more benefits than problems" (Cần dùng danh từ số nhiều sau "more" và "than" đối với danh từ đếm được).
+- "fill labour shortage" -> "fills labour shortages" (Cần dạng số nhiều chỉ sự thiếu hụt).
+- "immigrant also make" -> "immigrants also make" (Người nhập cư nói chung cần chia số nhiều "immigrants").
+- "make important economic contribution" -> "make important economic contributions" (Đóng góp kinh tế nên dùng số nhiều "contributions" hoặc mạo từ "an important...").
+- "immigrant fill" -> "immigrants fill" (Danh từ số nhiều "immigrants").
+- "In many country" -> "In many countries" (Sau từ chỉ số lượng "many" bắt buộc là danh từ số nhiều "countries").
+- "there are job" -> "there are jobs" (Cấu trúc chỉ sự tồn tại số nhiều "there are" đi với danh từ số nhiều "jobs").
+- "not enough worker" -> "not enough workers" (Sau "enough" là danh từ đếm được số nhiều "workers").
+- "fill these important position" -> "fill these important positions" (Từ chỉ định "these" yêu cầu danh từ số nhiều "positions").
+- "immigrant bring" -> "immigrants bring" (Danh từ số nhiều "immigrants").
+- "festival, and tradition" -> "festivals, and traditions" (Các lễ hội và phong tục nói chung phải dùng số nhiều).
+- "immigrant contribute" -> "immigrants contribute" (Danh từ số nhiều).
+- "pay tax, start business, and create job" -> "pay taxes, start businesses, and create jobs" (Nên dùng số nhiều đồng bộ cho các danh từ đếm được chỉ khái niệm chung).
+- "Many immigrant work" -> "Many immigrants work" (Sau "many" phải dùng danh từ số nhiều "immigrants").
+- "help country become" -> "help the country become" (Cần mạo từ xác định "the" trước "country").
+- "welcome immigrant" -> "welcome immigrants" (Danh từ số nhiều chỉ chung người nhập cư).
+
+2. Lỗi Hòa hợp Chủ ngữ - Động từ (Subject-Verb Agreement):
+- "immigration have" -> "immigration has" ("immigration" là danh từ không đếm được số ít, động từ chia "has").
+- "it fill" -> "it fills" (Chủ ngữ "it" yêu cầu động từ thêm "s").
+- "it enrich" -> "it enriches" (Động từ chia ngôi thứ ba số ít kết thúc bằng "ch" phải thêm "es" thành "enriches").
+- "This make" -> "This makes" (Chủ ngữ chỉ định "This" số ít).
+
+3. Nhận xét học thuật: Bài nói mắc hàng loạt lỗi cơ bản liên tiếp về sự hòa hợp giữa chủ ngữ và động từ và đặc biệt là bỏ quên đuôi số nhiều của hầu hết các danh từ đếm được chỉ đối tượng chung. Người nói sử dụng lối hành văn bồi, dịch nghĩa thô từ tiếng Việt.`,
+  note_c1: "So với C1: C1 phân tích labour shortage theo structural function, giải thích cultural enrichment theo creative cross-pollination, và phân tích economic contribution với dẫn chứng cụ thể."
+};
+
+var ANSWERS_B2 = {};
+ANSWERS_B2[0] = {
+  seg1: "I think students should be encouraged to study abroad, and the three main advantages are the independence it develops, the cultural experience you cannot get any other way, and the improvement in language skills from being surrounded by the language every day.",
+  seg2: " On independence, living alone in another country teaches you to manage your own life very quickly. A friend of mine studied in the Netherlands, and what I noticed when she came back was how much more confident she was — not just academically, but in making decisions on her own. That came from the experience, not from any course.",
+  seg3: " Cultural immersion also changes how you see your own culture. When you live inside a different set of social norms, you notice things about your own background that you had always taken for granted. That shift in perspective is something you cannot get from books alone.",
+  seg4: " And language improvement through daily use is much faster than classroom learning. At some point, you stop translating in your head and start thinking in the language. That happens through real use, not through grammar exercises.",
+  seg5: " If the opportunity is there, I would strongly encourage it. The experience is worth considerably more than the cost.",
+  note: "B2",
+  note_b1: "So với B1: B2 dùng ngữ pháp đúng, có ví dụ cụ thể từ người bạn, và giải thích tại sao mỗi ý quan trọng.",
+  note_c1: "So với C1: C1 phân tích sâu hơn về cultural immersion mechanism và language acquisition."
+};
+ANSWERS_B2[1] = {
+  seg1: "I think a university degree still matters, and the value shows up in three clear ways: the career access it provides, the way it develops your thinking skills, and the professional network you build while you are there.",
+  seg2: " On career access, in many fields you simply cannot get in without a degree. Medicine, law, and engineering are clear examples. Even in other fields, having a degree tends to make the early stages of your career easier.",
+  seg3: " University also develops your thinking skills in ways that are hard to replicate elsewhere. At its best, it teaches you to evaluate information carefully, build clear arguments, and work through difficult problems. These skills are useful in almost every professional context.",
+  seg4: " And the network you build at university can be very valuable. The friendships and connections you make with classmates and lecturers can open doors years later. These relationships tend to last because you formed them during an important period of your life.",
+  seg5: " A degree is not the only path, and it does not suit everyone. But for most people, it is a genuinely worthwhile investment.",
+  note: "B2",
+  note_b1: "So với B1: B2 dùng ngữ pháp đúng, giải thích tại sao credential matters và network quan trọng.",
+  note_c1: "So với C1: C1 phân tích credential như 'filter', giải thích critical thinking như transferable skill."
+};
+ANSWERS_B2[2] = {
+  seg1: "I think teachers play a very important role, and it is actually three quite different roles combined: inspiring genuine interest in a subject, shaping character in ways that go beyond the classroom, and providing personal guidance that no technology can give.",
+  seg2: " On inspiring interest, the teacher I remember most was genuinely passionate about her subject, and that passion was infectious. I came out of her lessons wanting to know more, and that attitude stayed with me long after I left school.",
+  seg3: " Character development happens in more subtle ways — through how a teacher responds to mistakes, what they show about persistence and treating others fairly. Students absorb all of this without it ever being said out loud.",
+  seg4: " And the personal guidance a good teacher provides is something no app can replicate. A teacher who knows you well enough to notice when something is wrong, or to push you when you are not trying hard enough — that requires a real human relationship.",
+  seg5: " As more information becomes available online, I think teachers actually become more important, not less. Content is easy to find. What is rare is someone who makes you genuinely care about it.",
+  note: "B2",
+  note_b1: "So với B1: B2 có ví dụ cá nhân sinh động và phân tích character-building rõ ràng.",
+  note_c1: "So với C1: C1 phân tích sâu hơn về tại sao guidance cần 'accumulated knowledge'."
+};
+ANSWERS_B2[3] = {
+  seg1: "I think volunteering is one of the most valuable things a young person can do, and the benefits come from three different directions: the impact on the community, the empathy it develops, and the practical work experience you gain.",
+  seg2: " On community impact, when I volunteered at a tutoring programme, I could see the difference week by week. The children I worked with really needed that support. That kind of direct impact on someone's life is something you rarely experience in a regular job.",
+  seg3: " The development of empathy was what surprised me most. Reading about people in difficult situations is very different from actually working alongside them. When you do that, you stop seeing general categories and start seeing specific people. That understanding is much more real and lasting.",
+  seg4: " And the work experience is more useful than it might seem. Communication under pressure, working with limited resources, taking responsibility — these are skills that matter a lot in professional life.",
+  seg5: " I would not make it compulsory, though. Volunteering works best when it comes from a genuine desire to help, not from an obligation.",
+  note: "B2",
+  note_b1: "So với B1: B2 có ví dụ cá nhân cụ thể và phân tích tại sao empathy từ experience khác với từ reading.",
+  note_c1: "So với C1: C1 phân tích sâu hơn về lasting empathy và why forced volunteering fails."
+};
+ANSWERS_B2[4] = {
+  seg1: "I think more women in leadership is clearly the right direction, and the case comes from three angles: it brings more varied perspectives to decisions, it is a matter of basic equal opportunity, and it creates role models for younger generations.",
+  seg2: " On varied perspectives, when leadership teams include people with different backgrounds and experiences, they tend to make better decisions. More questions get asked, and more potential problems get noticed. Research on this is fairly consistent.",
+  seg3: " The equal opportunity argument is straightforward. Women are equally capable and equally qualified. The barriers that remain — things like unconscious bias and informal networks — are structural problems that can be fixed.",
+  seg4: " And the role model effect is powerful. When a young girl grows up seeing women in real positions of authority, her sense of what is possible for her grows. That influence builds across generations.",
+  seg5: " Change in this area is slow, but it is happening. Organisations that support it are building stronger and more effective teams.",
+  note: "B2",
+  note_b1: "So với B1: B2 dùng research để hỗ trợ varied perspectives và phân tích role model effect.",
+  note_c1: "So với C1: C1 phân tích sâu hơn về groupthink avoidance và 'internal sense of possibility'."
+};
+ANSWERS_B2[5] = {
+  seg1: "I think cultural preservation matters, and the reasons come from three directions: it maintains national identity, it passes important values between generations in ways that formal education cannot, and it attracts tourism that benefits local communities.",
+  seg2: " On national identity, culture is how a community understands itself over time — through festivals, language, food, and shared traditions. Tet is a good example: it is not just a holiday. It carries values about family and new beginnings that are passed on naturally through participation.",
+  seg3: " Values transmission is different from instruction. Young people who actually take part in traditional practices absorb things that a classroom lesson cannot teach. The experience itself carries the lesson.",
+  seg4: " And authentic tourism is a real benefit. Genuine cultural heritage draws visitors and creates economic reasons to keep traditions alive. The key word is 'authentic' — if cultural preservation becomes a performance without a real community, it often ends up destroying what it was trying to protect.",
+  seg5: " The goal should be keeping culture genuinely alive and relevant. A living culture is very different from one that is just preserved on display.",
+  note: "B2",
+  note_b1: "So với B1: B2 dùng ví dụ Tết, phân biệt participation và instruction cho values.",
+  note_c1: "So với C1: C1 phân tích sâu hơn về cơ chế của từng ý và tái định nghĩa 'preservation'."
+};
+ANSWERS_B2[6] = {
+  seg1: "I think a gap year before university can be genuinely valuable, and when it works well it provides three things: real life skills, greater clarity about what you want from your education, and some recovery from years of continuous study.",
+  seg2: " On life skills, when you are out in the world without a fixed schedule, managing your own money and dealing with unexpected problems, you develop practical skills very quickly. A friend spent her gap year on a community project and came back much more capable and confident than before.",
+  seg3: " The clarity that can come from a gap year is also very valuable. She started university knowing what she wanted to study and, more importantly, why. That sense of purpose made a real difference to how much she got out of her studies.",
+  seg4: " And the recovery argument is genuine. After years of following instructions, a year of directing your own time is not wasted — it is a chance to reconnect with your own curiosity and motivation.",
+  seg5: " I would encourage a gap year, but with a clear plan. The year does not do the work by itself — you have to make it purposeful.",
+  note: "B2",
+  note_b1: "So với B1: B2 có ví dụ người bạn cụ thể và phân tích tại sao clarity quan trọng.",
+  note_c1: "So với C1: C1 phân tích sâu hơn về recovery như 'reconnecting with curiosity'."
+};
+ANSWERS_B2[7] = {
+  seg1: "I think immigration benefits receiving countries more than it costs them, and the case rests on three things: it fills gaps in the labour market, it enriches culture in ways that build over time, and the economic contribution is more significant than people often realise.",
+  seg2: " On labour shortages, in healthcare, agriculture, construction, and hospitality, many countries do not have enough local workers to fill available positions. Immigrants take on roles that would otherwise go unfilled. That is a genuine need, not a minor contribution.",
+  seg3: " Cultural enrichment is real, even if it is harder to measure. The food, music, ideas, and different ways of solving problems that migration brings have historically produced a lot of creativity. Cities that have been open to immigration tend to be the most dynamic.",
+  seg4: " And economically, the evidence from most countries shows a positive overall contribution. Immigrants generally pay taxes, start businesses, and use public services less in their early years.",
+  seg5: " The challenges — helping people integrate, managing housing — are real and need attention. But they are problems that can be managed. They are not reasons to close the door.",
+  note: "B2",
+  note_b1: "So với B1: B2 phân tích labour shortage theo structural function và dẫn chứng kinh tế cụ thể.",
+  note_c1: "So với C1: C1 phân tích sâu hơn về 'productive cross-pollination' và fiscal burden narrative."
+};
+
+var ANSWERS_C1 = {};
+ANSWERS_C1[0] = {
+  seg1: "Studying abroad is one of those experiences that changes you in ways that are hard to fully predict, and the three things it does best are building genuine independence, providing cultural immersion you cannot replicate any other way, and developing language skills in a way no classroom can match.",
+  seg2: " Independence is the one that happens fastest and goes deepest. When you are in another country without familiar systems or family support, you learn to manage your own life very quickly. A close friend did her postgraduate degree in the Netherlands, and what struck me when she returned was not the qualification — it was how differently she handled uncertainty. She had learned to navigate unfamiliar situations and make decisions without being sure of the outcome. That came from necessity, not from any course.",
+  seg3: " Cultural immersion, when it is genuine, reshapes how you see your own background. Living inside a different set of assumptions — different social norms, professional expectations, ways of relating to people — makes you realise how much of what you take for granted at home is not universal. That shift in perspective is genuinely hard to develop any other way.",
+  seg4: " And language development through daily immersion is on a different level from classroom learning. At some point, you stop translating and start actually thinking in the language. That is a different cognitive experience, and once you reach it, it tends to stay with you.",
+  seg5: " I would strongly encourage it — not because foreign is automatically better, but because genuine exposure to difference is one of the most reliable ways to grow as a person.",
+  note: "C1",
+  note_b1: "B1 — Điểm thấp vì: lỗi ngữ pháp, giải thích rất ngắn, không có ví dụ cụ thể.",
+  note_c1: "C1 — Điểm cao vì: ví dụ cụ thể với chi tiết tâm lý, từ vựng phong phú ('immersion', 'cognitive', 'assumptions'), phân tích mỗi ý theo mechanism."
+};
+ANSWERS_C1[1] = {
+  seg1: "The question of whether a university degree is essential is genuinely harder to answer than it used to be, but the value case still rests on three distinct things: the career access it provides, the critical thinking it develops, and the professional network it helps you build.",
+  seg2: " On career access, in many fields the degree still functions as a basic entry requirement. In medicine, law, and engineering, there is no realistic alternative. Even in fields where it is less strictly required, not having one tends to create friction early in your career, when you have the fewest other credentials to point to.",
+  seg3: " The development of critical thinking is where I think university is most undervalued. At its best, it teaches you to evaluate information carefully, build well-reasoned arguments, and engage with complex problems. These are not subject-specific skills — they transfer to every professional context.",
+  seg4: " And the network you build is something people often only appreciate years later. The relationships formed at university — with classmates, lecturers, and people slightly further ahead in their careers — can shape your professional path for a long time. They tend to be strong because they were formed during a demanding, shared period of life.",
+  seg5: " A degree is not the only route, and 'essential' overstates it for many people. But genuinely valuable across multiple dimensions — yes, I think so.",
+  note: "C1",
+  note_b1: "B1 — Điểm thấp vì: lỗi ngữ pháp, giải thích ngắn, không có ví dụ.",
+  note_c1: "C1 — Điểm cao vì: từ vựng phong phú ('credential', 'friction', 'formative'), phân tích critical thinking như transferable skill, câu kết cân bằng."
+};
+ANSWERS_C1[2] = {
+  seg1: "Teachers matter enormously, and the interesting question is not whether they are important but in what ways. I would identify three distinct roles: inspiring genuine curiosity, shaping character in ways that go beyond any curriculum, and providing personal guidance that no technology can replicate.",
+  seg2: " Curiosity is the one I feel most personally. The teacher I remember most from school communicated genuine fascination with her subject, and that was contagious in a way that no lesson plan can engineer. I left her classes wanting to know more, and that attitude lasted well beyond anything she specifically taught me. One person changed my relationship with an entire subject.",
+  seg3: " Character development happens more subtly. It comes through how a teacher responds to failure in the room, what they model about persistence and treating others fairly, how they handle a student who is struggling. Students absorb all of this without it being stated. You cannot write it into a lesson plan.",
+  seg4: " And the guidance function is the most personal and probably the most irreplaceable. A teacher who knows a student well enough to notice when something is wrong, to push them when they are holding back, to give advice that is specifically tailored to them — that requires a real, ongoing relationship.",
+  seg5: " As information becomes more freely available, I think the human role in teaching becomes more important, not less. Content is everywhere. The person who makes you genuinely care about it is rare.",
+  note: "C1",
+  note_b1: "B1 — Điểm thấp vì: lỗi ngữ pháp, giải thích ngắn, không có ví dụ cụ thể.",
+  note_c1: "C1 — Điểm cao vì: ví dụ cá nhân chi tiết, từ vựng phong phú ('contagious', 'curriculum', 'irreplaceable'), câu kết tương phản đáng nhớ."
+};
+ANSWERS_C1[3] = {
+  seg1: "Volunteering is genuinely one of the most valuable things a young person can do, and the value operates across three dimensions: direct community impact, the development of empathy through real experience, and work skills that are more transferable than they might appear.",
+  seg2: " On community impact, I spent time volunteering with an organisation that worked with migrant workers. The directness of the impact was something I had not expected. These were people navigating systems that were not designed with them in mind, and being able to help in practice — not just in theory — felt genuinely different from most things I had done up to that point.",
+  seg3: " The empathy that developed was the most surprising part. You can read about inequality and have strong views on it, but still think in general terms. When you work alongside people dealing with real difficulties every day, you start seeing specific people with specific circumstances. That kind of understanding is more lasting and more useful than anything developed through reading alone.",
+  seg4: " And the work experience is more transferable than it might appear — communication under real pressure, problem-solving with limited resources, managing relationships with people from very different backgrounds. These skills often matter more in professional life than what you gain from a formal internship.",
+  seg5: " I would not make it compulsory, though. There is something self-defeating about forced generosity — it tends to produce resistance rather than genuine engagement. The value comes from the choice to show up.",
+  note: "C1",
+  note_b1: "B1 — Điểm thấp vì: lỗi ngữ pháp, giải thích rất ngắn, không có ví dụ cụ thể.",
+  note_c1: "C1 — Điểm cao vì: ví dụ từ real experience, từ vựng phong phú ('circumstances', 'transferable', 'resistance'), phân tích empathy theo 'specific people vs general terms'."
+};
+ANSWERS_C1[4] = {
+  seg1: "More women in leadership is clearly the right direction, and the case rests on three things: the more varied perspectives it brings, the equal opportunity it represents, and the role models it creates for the next generation.",
+  seg2: " On varied perspectives, the research on this is fairly consistent. More mixed leadership teams tend to avoid certain patterns of failure — overconfidence, blind spots about groups not represented in the room — because different experiences generate different questions. Asking the right questions is often more valuable than having ready answers. This is a practical argument as much as a fairness one.",
+  seg3: " Equal opportunity is simpler but just as important. Women are equally capable and equally qualified. The barriers that remain are structural — informal networks, bias in promotion decisions, care responsibilities that fall more heavily on women. Identifying these as structural problems is what makes them solvable.",
+  seg4: " The role model effect works most gradually but perhaps most powerfully. When a young woman grows up seeing women in genuine positions of authority, her sense of what is possible for her quietly expands. That influence builds across generations.",
+  seg5: " Structural change is slow, and cultural change is slower still. But organisations that take this seriously are building more effective teams. The talent is there — the systems just need to catch up.",
+  note: "C1",
+  note_b1: "B1 — Điểm thấp vì: lỗi ngữ pháp, giải thích rất ngắn, không có dẫn chứng.",
+  note_c1: "C1 — Điểm cao vì: từ vựng phong phú ('overconfidence', 'structural', 'gradually'), giải thích groupthink avoidance, câu kết tích cực."
+};
+ANSWERS_C1[5] = {
+  seg1: "Cultural preservation matters, and it is worth being clear about what that means. The word 'preservation' can suggest that culture is fixed and should stay unchanged, rather than something living that needs space to develop. With that in mind, the three reasons I would give are: maintaining the national identity that holds a community together, passing values between generations in ways that formal education cannot, and supporting authentic tourism that benefits local communities.",
+  seg2: " National identity is the most fundamental. Culture is how a community understands itself over time — through festivals, language, food, ritual, and shared reference points. Tet is a useful example: it is not just a public holiday. It carries values about family and renewal that are transmitted through participation, without anyone needing to explain them.",
+  seg3: " The transmission of values is related but distinct. The key point is that it happens through doing, not instruction. Young people who genuinely participate in traditional practices — who learn a craft, who celebrate a festival as a real participant — absorb something that a classroom lesson simply cannot convey.",
+  seg4: " Tourism is the most practical argument, and it is real. Authentic cultural heritage draws visitors and creates economic reasons to keep traditions alive. The key word is 'authentic' — tourism that strips out the living community often ends up destroying what it was trying to protect.",
+  seg5: " The goal should be keeping culture alive and genuinely relevant. A living culture is very different from one that is simply preserved on display, and how you approach this matters enormously.",
+  note: "C1",
+  note_b1: "B1 — Điểm thấp vì: lỗi ngữ pháp nhiều, giải thích ngắn, không có ví dụ cụ thể.",
+  note_c1: "C1 — Điểm cao vì: phản biện 'preservation' framing, từ vựng phong phú ('transmitted', 'ritual', 'participant'), giải thích values transmission theo 'doing not instruction'."
+};
+ANSWERS_C1[6] = {
+  seg1: "A gap year before university can be genuinely transformative, and when it works well it delivers three things that the normal educational path does not: practical life skills, clarity about what you actually want from your studies, and recovery from the fatigue that builds up after years of continuous formal education.",
+  seg2: " Life skills is the most reliable outcome, because circumstances force it. When you are out in the world without a timetable and without the support structures you are used to, you develop practical competence quickly — managing money, making decisions independently, dealing with problems when there is no one else to turn to. A friend spent her gap year on a community project in a rural area, and by the time she started her degree she was handling situations on her own that she had previously always needed support with.",
+  seg3: " Clarity is less guaranteed but perhaps more valuable in the long run. She also started university knowing exactly what she wanted to study and, crucially, why. That sense of purpose made a real difference to how engaged she was — more focused, more able to connect what she was learning to something that actually mattered.",
+  seg4: " And recovery — after years of being told what to study, when, and how to show you have learned it, a year of genuine self-direction is not wasted time. It is an opportunity to reconnect with your own curiosity, which formal education can gradually wear down.",
+  seg5: " I would encourage it, but with a clear-eyed view. The gap year does not do the work by itself. You do. It simply puts you in a different environment in which to do it.",
+  note: "C1",
+  note_b1: "B1 — Điểm thấp vì: lỗi ngữ pháp, giải thích rất ngắn, không có ví dụ cụ thể.",
+  note_c1: "C1 — Điểm cao vì: ví dụ người bạn cụ thể, từ vựng phong phú ('transformative', 'competence', 'clarity'), câu kết ngắn và đáng nhớ."
+};
+ANSWERS_C1[7] = {
+  seg1: "Immigration is broadly positive for receiving countries, and the case rests on three things: filling genuine gaps in the labor market, enriching culture in ways that build over time, and making an economic contribution that is more significant than people often realise.",
+  seg2: " On labor market gaps, the mechanism is straightforward. In healthcare, agriculture, construction, and hospitality, many economies face shortages that their domestic workforce is not filling. Immigrants take on roles that would otherwise go unfilled, keeping essential services running. This is not a marginal benefit — it is a structural contribution.",
+  seg3: " Cultural enrichment is harder to measure but clearly visible over time. The food, music, ideas, and new approaches to problems that migration brings have historically been a source of creativity and innovation. Cities that have been most open to immigration tend to be the most dynamic and interesting.",
+  seg4: " And economically, the evidence from most well-studied countries shows a positive net contribution over the medium and long term. Immigrants generally pay taxes, start businesses, and draw on public services less in their early years. The idea that immigration is primarily a financial burden is not well supported by the evidence.",
+  seg5: " The real challenges — integration, housing pressure — are genuine and need proper investment. But they are manageable problems, not arguments against immigration itself.",
+  note: "C1",
+  note_b1: "B1 — Điểm thấp vì: lỗi ngữ pháp, giải thích ngắn, không có dẫn chứng cụ thể.",
+  note_c1: "C1 — Điểm cao vì: từ vựng phong phú ('structural', 'mechanism', 'dynamic'), phân tích labour gap theo mechanism, câu kết tích cực."
+};
+
+var BAND5_NOTES_MAP = { 0: ANSWERS_B1[0].note_b1, 1: ANSWERS_B1[1].note_b1, 2: ANSWERS_B1[2].note_b1, 3: ANSWERS_B1[3].note_b1, 4: ANSWERS_B1[4].note_b1, 5: ANSWERS_B1[5].note_b1, 6: ANSWERS_B1[6].note_b1, 7: ANSWERS_B1[7].note_b1 };
+
+var activeIdx = 0;
+var activeStep = 0;
+var activeBand = 2; // 3=C1, 2=B2, 1=B1
+var highlightOn = true;
+
+function renderPills() {
+  var container = document.getElementById('q-pills');
+  var html = '';
+  for (var i = 0; i < TOPICS.length; i++) {
+    var active = (i === activeIdx);
+    var bg = active ? '#9c6bbf' : '#f5f3ee';
+    var border = active ? '#7a4a9a' : '#ddd8cc';
+    var color = active ? '#fff' : '#5a5448';
+    html += '<div onclick="selectTopic(' + i + ')" style="font-family:Arial,sans-serif; font-size:13px; display:inline-block; margin:3px; padding:7px 14px; border-radius:20px; cursor:pointer; background:' + bg + '; border:1px solid ' + border + '; color:' + color + ';">' + TOPICS[i].label + '</div>';
+  }
+  container.innerHTML = html;
+}
+
+function renderTopicCard() {
+  var t = TOPICS[activeIdx];
+  var fqHtml = '<div style="font-family: Arial, sans-serif; font-size:12px; color:#9a9486; margin-bottom:4px; font-weight:bold;">C&#226;u h&#7887;i ti&#7871;p theo &#273;&#432;&#7907;c cho s&#7861;n (1&#8211;3 follow-up questions)</div>';
+  for (var i = 0; i < t.followup.length; i++) {
+    fqHtml += '<div style="font-family: Arial, sans-serif; font-size:13px; color:#7a7568; line-height:1.6; padding:6px 0; border-top:1px solid #ece8dd;"><span style="color:#9c6bbf; margin-right:6px;">&#x2014;</span><em>' + t.followup[i] + '</em></div>';
+  }
+  var cx = 270, cy = 115;
+  var nodes = [
+    { label: t.mindmap[0], x: 270, y: 22,  w: 160, h: 36 },  // top
+    { label: t.mindmap[1], x: 68,  y: 97,  w: 120, h: 36 },  // left
+    { label: t.mindmap[2], x: 270, y: 192, w: 160, h: 36 },  // bottom
+    { label: '[Your own ideas]', x: 462, y: 97, w: 130, h: 36, dim: true }  // right
+  ];
+  var connectors = [
+    { x1: 270, y1: 58,  x2: 270, y2: 93  },   // top → centre top
+    { x1: 128, y1: 115, x2: 200, y2: 115 },   // left → centre left
+    { x1: 270, y1: 174, x2: 270, y2: 137 },   // bottom → centre bottom
+    { x1: 462, y1: 115, x2: 340, y2: 115 }    // right → centre right
+  ];
+
+  function wrapLabel(label, maxChars) {
+    if (label.length <= maxChars) return [label];
+    var words = label.split(' ');
+    var lines = [], cur = '';
+    for (var w = 0; w < words.length; w++) {
+      if ((cur + ' ' + words[w]).trim().length > maxChars && cur) {
+        lines.push(cur.trim()); cur = words[w];
+      } else { cur = (cur + ' ' + words[w]).trim(); }
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  var svgParts = [
+    '<svg xmlns="http://www.w3.org/2000/svg" width="540" height="230" style="display:block;max-width:100%;">'
+  ];
+
+  for (var c = 0; c < connectors.length; c++) {
+    var co = connectors[c];
+    svgParts.push('<line x1="' + co.x1 + '" y1="' + co.y1 + '" x2="' + co.x2 + '" y2="' + co.y2 + '" stroke="#b09ccc" stroke-width="1.5"/>');
+  }
+
+  for (var n = 0; n < nodes.length; n++) {
+    var nd = nodes[n];
+    var bx = nd.x - nd.w / 2, by = nd.y;
+    var fillC = nd.dim ? '#f5f3ee' : '#ffffff';
+    var strokeC = nd.dim ? '#ccc8be' : '#b09ccc';
+    var textC = nd.dim ? '#2b2924' : '#2b2924';
+    var lines = wrapLabel(nd.label, nd.dim ? 16 : 20);
+    var lineH = 15, textY = by + (nd.h - lines.length * lineH) / 2 + 12;
+    svgParts.push('<rect x="' + bx + '" y="' + by + '" width="' + nd.w + '" height="' + nd.h + '" rx="4" ry="4" fill="' + fillC + '" stroke="' + strokeC + '" stroke-width="1"/>');
+    for (var l = 0; l < lines.length; l++) {
+      var italic = nd.dim ? ' font-style="italic"' : '';
+      svgParts.push('<text x="' + nd.x + '" y="' + (textY + l * lineH) + '" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="' + textC + '"' + italic + '>' + lines[l] + '</text>');
+    }
+  }
+
+  var centreLabel = t.mindmap_centre || t.label.toUpperCase();
+  var cw = 140, ch = 44;
+  svgParts.push('<rect x="' + (cx - cw/2) + '" y="' + (cy - ch/2) + '" width="' + cw + '" height="' + ch + '" rx="4" ry="4" fill="#f0e8f5" stroke="#9c6bbf" stroke-width="2"/>');
+  var cLines = wrapLabel(centreLabel, 16);
+  var cLineH = 16, cTextY = cy - (cLines.length - 1) * cLineH / 2 + 1;
+  for (var cl = 0; cl < cLines.length; cl++) {
+    svgParts.push('<text x="' + cx + '" y="' + (cTextY + cl * cLineH) + '" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="#4a1f7a">' + cLines[cl] + '</text>');
+  }
+
+  svgParts.push('</svg>');
+  var mmHtml = '<div style="margin-bottom:14px;">' + svgParts.join('') + '</div>';
+
+  document.getElementById('topic-card').innerHTML =
+    '<div style="font-family: Arial, sans-serif; font-size:11px; color:#9c6bbf; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px; font-weight:bold;">Thẻ chủ đề (Topic card)</div>' +
+    '<div style="font-size:17px; color:#1f1d19; line-height:1.5; margin-bottom:14px; font-style:italic;">' + t.statement + '</div>' +
+    '<div style="font-family: Arial, sans-serif; font-size:12px; color:#9a9486; margin-bottom:8px; font-weight:bold;">Gợi ý phát triển (Suggested ideas from mind map)</div>' +
+    mmHtml +
+    fqHtml;
+}
+
+function renderBandTabs() {
+  var container = document.getElementById('band-tabs');
+  var bands = [
+    { val: 3, label: 'C1 (8.5–10.0)' },
+    { val: 2, label: 'B2 (6.0–8.0)' },
+    { val: 1, label: 'B1 (4.0–5.5)' }
+  ];
+  var html = '';
+  for (var i = 0; i < bands.length; i++) {
+    var b = bands[i];
+    var isActive = (activeBand === b.val);
+    var bg = isActive ? (b.val === 3 ? '#e8f0f8' : b.val === 2 ? '#e8f0db' : '#f5e0da') : '#ffffff';
+    var border = isActive ? (b.val === 3 ? '#6a9fd0' : b.val === 2 ? '#9bc26a' : '#e0a48f') : '#e3dfd2';
+    var color = isActive ? (b.val === 3 ? '#1f4f7a' : b.val === 2 ? '#4a6030' : '#a04a30') : '#7a7568';
+    html += '<div onclick="setBand(' + b.val + ')" style="font-family: Arial, sans-serif; font-size:14px; font-weight:' + (isActive ? 'bold' : 'normal') + '; padding:8px 18px; border-radius:8px; cursor:pointer; background:' + bg + '; border:1px solid ' + border + '; color:' + color + ';">' + b.label + '</div>';
+  }
+  container.innerHTML = html;
+}
+
+function getAnswer() {
+  if (activeBand === 1) return ANSWERS_B1[activeIdx];
+  if (activeBand === 3) return ANSWERS_C1[activeIdx];
+  return ANSWERS_B2[activeIdx];
+}
+
+function renderFramework() {
+  var container = document.getElementById('fw-steps');
+  var html = '';
+  for (var i = 0; i < FRAMEWORK.length; i++) {
+    var f = FRAMEWORK[i];
+    var isActive = (activeStep === i);
+    var border = isActive ? '#9c6bbf' : '#e3dfd2';
+    var bg = isActive ? '#f5eefa' : '#ffffff';
+    html += '<div onclick="setStep(' + i + ')" style="background:' + bg + '; border:1px solid ' + border + '; border-radius:8px; padding:10px; cursor:pointer;">' +
+      '<div style="font-family: Arial, sans-serif; font-size:12px; color:#9c6bbf; font-weight:bold; margin-bottom:4px;">Step ' + f.num + '</div>' +
+      '<div style="font-size:15px; color:#1f1d19; margin-bottom:2px;">' + f.name + '</div>' +
+      '<div style="font-family: Arial, sans-serif; font-size:11px; color:#9a9486;">' + f.tag + '</div>' +
+      '</div>';
+  }
+  container.innerHTML = html;
+}
+
+function renderStepDetail() {
+  var f = FRAMEWORK[activeStep];
+  var ans = getAnswer();
+  var example = ans[f.key];
+  var container = document.getElementById('step-detail');
+  var phrasesHtml = '';
+  for (var i = 0; i < f.phrases.length; i++) {
+    phrasesHtml += '<span style="display:inline-block; background:#f0e8f5; color:#6b3f8a; font-family: Arial, sans-serif; font-size:12px; padding:4px 10px; border-radius:6px; margin:0 6px 6px 0;">' + f.phrases[i] + '</span>';
+  }
+  container.innerHTML =
+    '<div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">' +
+      '<div style="width:32px; height:32px; border-radius:50%; background:#f0e8f5; display:flex; align-items:center; justify-content:center; font-family: Arial, sans-serif; font-size:12px; font-weight:bold; color:#9c6bbf; flex-shrink:0;">' + f.num + '</div>' +
+      '<div style="font-size:17px; color:#1f1d19;">' + f.name + ' — ' + f.tag + '</div>' +
+    '</div>' +
+    '<div style="font-family: Arial, sans-serif; font-size:14px; color:#7a7568; line-height:1.6; margin-bottom:14px;">' + f.purpose + '</div>' +
+    '<div style="margin-bottom:14px;">' +
+      '<div style="font-family: Arial, sans-serif; font-size:12px; color:#9a9486; margin-bottom:6px; font-weight:bold;">Cụm từ hữu ích cho bước này (Useful phrases)</div>' +
+      '<div>' + phrasesHtml + '</div>' +
+    '</div>' +
+    '<div style="background:#f0ede4; border-radius:8px; padding:12px 14px;">' +
+      '<div style="font-family: Arial, sans-serif; font-size:11px; color:#9a9486; margin-bottom:6px; font-weight:bold;">Trích từ câu trả lời mẫu (From the model answer)</div>' +
+      '<div style="font-size:15px; color:#2b2924; line-height:1.7; font-style:italic;">' + example.trim() + '</div>' +
+    '</div>';
+}
+
+function renderAnswer() {
+  var ans = getAnswer();
+  var container = document.getElementById('fa-text');
+  var html = '';
+  for (var i = 0; i < FRAMEWORK.length; i++) {
+    var f = FRAMEWORK[i];
+    var bg = highlightOn ? f.color : 'transparent';
+    html += '<span onclick="setStep(' + i + ')" title="Step ' + f.num + ': ' + f.name + '" style="cursor:pointer; background:' + bg + '; border-radius:3px; color:#2b2924;">' + ans[f.key] + '</span> ';
+  }
+  container.innerHTML = html;
+
+  var label = document.getElementById('fa-label');
+  label.textContent = activeBand === 3
+    ? 'Câu trả lời mẫu C1 (8.5–10.0) — chạm vào từng đoạn để xem vai trò (role)'
+    : activeBand === 2
+    ? 'Câu trả lời mẫu B2 (6.0–8.0) — chạm vào từng đoạn để xem vai trò (role)'
+    : 'Câu trả lời mẫu B1 (4.0–5.5) — chạm vào từng đoạn để xem vai trò (role)';
+
+  var note = document.getElementById('band5-note');
+  var noteText = document.getElementById('band5-note-text');
+  if (activeBand === 1) {
+    note.style.display = 'block';
+    note.style.background = '#faf1ea';
+    note.style.borderColor = '#ecd9c8';
+    noteText.style.color = '#7a6354';
+    var b1h = document.querySelector('#band5-note div:first-child');
+    if (b1h) { b1h.style.color = '#9a6a3a'; b1h.textContent = 'B1 — Vì sao điểm thấp hơn (Why this scores lower)'; }
+    var b1ans = ANSWERS_B1[activeIdx];
+    noteText.textContent = (b1ans && b1ans.note_b1) ? b1ans.note_b1 : (BAND5_NOTES_MAP[activeIdx] || '');
+  } else if (activeBand === 3) {
+    note.style.display = 'block';
+    note.style.background = '#eaf2fb';
+    note.style.borderColor = '#a8c8e8';
+    noteText.style.color = '#2a5070';
+    var c1n = document.querySelector('#band5-note div:first-child');
+    if (c1n) { c1n.style.color = '#2a5070'; c1n.textContent = 'C1 — Vì sao điểm cao hơn (Why this scores higher)'; }
+    var c1ans = ANSWERS_C1[activeIdx];
+    noteText.textContent = (c1ans && c1ans.note_c1) ? c1ans.note_c1 : '';
+  } else {
+    note.style.display = 'none';
+  }
+
+  renderScoreCompare();
+}
+
+function renderScoreCompare() {
+  var container = document.getElementById('score-compare');
+  var criteria = [
+    { label: 'Fluency & coherence', c1: 9, b2: 7, b1: 5 },
+    { label: 'Lexical resource', c1: 9, b2: 7, b1: 5 },
+    { label: 'Grammatical range', c1: 9, b2: 7, b1: 5 },
+    { label: 'Pronunciation', c1: 9, b2: 7, b1: 5 }
+  ];
+  var rows = '';
+  for (var i = 0; i < criteria.length; i++) {
+    var c = criteria[i];
+    var val = activeBand === 3 ? c.c1 : activeBand === 2 ? c.b2 : c.b1;
+    var fillColor = activeBand === 3 ? '#2a6fa8' : activeBand === 2 ? '#6b9942' : '#c2693f';
+    rows += '<div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">' +
+      '<div style="font-family: Arial, sans-serif; font-size:13px; color:#7a7568; width:150px; flex-shrink:0;">' + c.label + '</div>' +
+      '<div style="flex:1; height:6px; background:#ece8dd; border-radius:3px; overflow:hidden;"><div style="height:100%; border-radius:3px; width:' + ((val/10)*100) + '%; background:' + fillColor + ';"></div></div>' +
+      '<div style="font-family: Arial, sans-serif; font-size:13px; font-weight:bold; color:#1f1d19; width:48px; text-align:right;">' + val + '.0</div>' +
+      '</div>';
+  }
+  container.innerHTML =
+    '<div style="font-family: Arial, sans-serif; font-size:13px; color:#7a7568; margin-bottom:10px;">Điểm số tham khảo cho câu trả lời này (Indicative scoring)</div>' +
+    '<div style="background:#ffffff; border:1px solid #e3dfd2; border-radius:10px; padding:16px 18px;">' + rows + '</div>';
+}
+
+function toggleHighlight() {
+  highlightOn = !highlightOn;
+  renderAnswer();
+}
+
+function selectTopic(i) {
+  activeIdx = i;
+  activeStep = 0;
+  renderPills();
+  renderTopicCard();
+  renderFramework();
+  renderStepDetail();
+  renderAnswer();
+}
+
+function setStep(i) {
+  activeStep = i;
+  renderFramework();
+  renderStepDetail();
+}
+
+function setBand(b) {
+  activeBand = b;
+  renderBandTabs();
+  renderAnswer();
+  renderStepDetail();
+}
+
+// Init
+renderPills();
+renderTopicCard();
+renderBandTabs();
+renderFramework();
+renderStepDetail();
+renderAnswer();
+</script>
+
+</body>
+</html>
