@@ -196,6 +196,8 @@ export default function App() {
               answerB2={activeSet.answers_b2[activeTopic.id]}
               answerC1={activeSet.answers_c1[activeTopic.id]}
               activeTopicLabel={activeTopic.label}
+              activeTopicId={activeTopic.id}
+              activeSetId={activeSetId}
             />
 
             {/* Bento strategies grid */}

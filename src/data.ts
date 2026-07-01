@@ -550,169 +550,170 @@ export const ANSWERS_B1_SET2: Record<number, AnswerSet> = {
 
 export const ANSWERS_B2_SET2: Record<number, AnswerSet> = {
   0: {
-    seg1: "I think students should be encouraged to study abroad, and the three main advantages are the independence it develops, the cultural experience you cannot get any other way, and the improvement in language skills from being surrounded by the language every day.",
-    seg2: " On independence, living alone in another country teaches you to manage your own life very quickly. A friend of mine studied in the Netherlands, and what I noticed when she came back was how much more confident she was — not just academically, but in making decisions on her own. That came from the experience, not from any course.",
-    seg3: " Cultural immersion also changes how you see your own culture. When you live inside a different set of social norms, you notice things about your own background that you had always taken for granted. That shift in perspective is something you cannot get from books alone.",
-    seg4: " And language improvement through daily use is much faster than classroom learning. At some point, you stop translating in your head and start thinking in the language. That happens through real use, not through grammar exercises.",
-    seg5: " If the opportunity is there, I would strongly encourage it. The experience is worth considerably more than the cost.",
+    seg1: "To be honest, I think students should definitely be encouraged to study abroad. Off the top of my head, there are three main reasons for this: it really builds your independence, it lets you experience a completely new culture first-hand, and of course, your language skills will improve leaps and bounds because you're using it every single day.",
+    seg2: " Take independence, for example. Living on your own in a foreign country forces you to grow up fast. A good friend of mine actually studied in the Netherlands, and when she returned, she was just incredibly self-reliant. She could handle everything from budget planning to unexpected crises without running to her parents. That kind of maturity doesn't come from a textbook.",
+    seg3: " Also, cultural immersion is huge—it opens your mind to different ways of living and thinking. When you live inside a different set of social norms, you notice things about your own background that you had always taken for granted. That shift in perspective is something you cannot get from books alone.",
+    seg4: " And as for the language, when you're surrounded by native speakers, you start thinking in that language rather than translating in your head. That happens through real, active use in daily life, not through doing dry grammar exercises in a classroom.",
+    seg5: " So yeah, I'd say it's absolutely worth every penny if you get the chance. The overall personal growth is worth considerably more than the tuition cost.",
     note: "B2",
-    note_b1: "So với B1: B2 dùng ngữ pháp đúng, có ví dụ cụ thể từ người bạn, và giải thích tại sao mỗi ý quan trọng.",
-    note_c1: "So với C1: C1 phân tích sâu hơn về cultural immersion mechanism và language acquisition."
+    note_b1: "So với B1: B2 dùng từ vựng tự nhiên, lưu loát, sử dụng các cấu trúc nói phổ biến và kể một câu chuyện cá nhân làm ví dụ.",
+    note_c1: "So với C1: C1 phân tích sâu sắc hơn ở khía cạnh nhận thức tự lập (existential self-reliance) và cơ chế chuyển đổi tư duy ngôn ngữ."
   },
   1: {
-    seg1: "I think a university degree still matters, and the value shows up in three clear ways: the career access it provides, the way it develops your thinking skills, and the professional network you build while you are there.",
-    seg2: " On career access, in many fields you simply cannot get in without a degree. Medicine, law, and engineering are clear examples. Even in other fields, having a degree tends to make the early stages of your career easier.",
-    seg3: " University also develops your thinking skills in ways that are hard to replicate elsewhere. At its best, it teaches you to evaluate information carefully, build clear arguments, and work through difficult problems. These skills are useful in almost every professional context.",
-    seg4: " And the network you build at university can be very valuable. The friendships and connections you make with classmates and lecturers can open doors years later. These relationships tend to last because you formed them during an important period of your life.",
-    seg5: " A degree is not the only path, and it does not suit everyone. But for most people, it is a genuinely worthwhile investment.",
+    seg1: "To be fair, I still believe a university degree is a massive asset for success in life. From where I stand, it mainly comes down to three things: giving you broader career options, developing your critical thinking skills, and helping you build a solid professional network.",
+    seg2: " On the career front, many top jobs still require a degree as a basic entry level. Without that piece of paper, you're pretty much locked out of high-paying industries like finance, law, or engineering. Having a degree simply makes the early stages of your career search much smoother.",
+    seg3: " Also, university pushes you to analyze things from different angles, which makes you a much sharper problem solver. It's not just about memorizing facts; it's about learning how to evaluate information carefully and build clear, logical arguments.",
+    seg4: " But perhaps the biggest secret is the network. The friends and lecturers you meet in those four years can open doors for you down the line in ways you can't even imagine. These relationships tend to last because you form them during a highly formative period of your life.",
+    seg5: " So while a degree isn't the only way to succeed, it definitely gives you a huge head start. It's a genuinely worthwhile investment for most young people.",
     note: "B2",
-    note_b1: "So với B1: B2 dùng ngữ pháp đúng, giải thích tại sao credential matters và network quan trọng.",
-    note_c1: "So với C1: C1 phân tích credential như 'filter', giải thích critical thinking như transferable skill."
+    note_b1: "So với B1: B2 dùng ngữ pháp chuẩn xác, cấu trúc đa dạng, giải thích mạch lạc cơ chế hoạt động của 'bằng cấp' và 'mạng lưới quan hệ'.",
+    note_c1: "So với C1: C1 sử dụng từ vựng ở mức độ học thuật vượt trội (credentialing filter, screening mechanism) và phân tích sâu về tư duy phản biện hệ thống."
   },
   2: {
-    seg1: "I think teachers play a very important role, and it is actually three quite different roles combined: inspiring genuine interest in a subject, shaping character in ways that go beyond the classroom, and providing personal guidance that no technology can give.",
-    seg2: " On inspiring interest, the teacher I remember most was genuinely passionate about her subject, and that passion was infectious. I came out of her lessons wanting to know more, and that attitude stayed with me long after I left school.",
-    seg3: " Character development happens in more subtle ways — through how a teacher responds to mistakes, what they show about persistence and treating others fairly. Students absorb all of this without it ever being said out loud.",
-    seg4: " And the personal guidance a good teacher provides is something no app can replicate. A teacher who knows you well enough to notice when something is wrong, or to push you when you are not trying hard enough — that requires a real human relationship.",
-    seg5: " As more information becomes available online, I think teachers actually become more important, not less. Content is easy to find. What is rare is someone who makes you genuinely care about it.",
+    seg1: "If you ask me, teachers definitely play the most crucial role in a child's education. I'd say this happens in three main ways: they inspire a genuine love for learning, they help build your character, and they provide the kind of personal guidance that no computer can ever give.",
+    seg2: " Firstly, an enthusiastic teacher can make a boring subject come alive. I remember my high school history teacher—she was so passionate that she made us actually look forward to every single class. That's something you just can't get from reading a textbook or watching a video.",
+    seg3: " Secondly, teachers teach you how to be a decent human being—things like honesty, patience, and working hard as a team. Character development happens in subtle ways, through how a teacher treats everyone fairly and handles mistakes in class.",
+    seg4: " Lastly, they notice when you're struggling and give you a timely push or word of advice. That requires a real, ongoing human relationship and deep empathy, which is something that even the most advanced AI or educational app cannot replicate.",
+    seg5: " So even with all the online learning tools we have today, a great teacher is still irreplaceable. Content is easy to find, but inspiration is rare.",
     note: "B2",
-    note_b1: "So với B1: B2 có ví dụ cá nhân sinh động và phân tích character-building rõ ràng.",
-    note_c1: "So với C1: C1 phân tích sâu hơn về tại sao guidance cần 'accumulated knowledge'."
+    note_b1: "So với B1: B2 diễn đạt cực kỳ trôi chảy, sử dụng các cụm từ đệm nói tự nhiên, có ví dụ cá nhân sinh động về giáo viên lịch sử.",
+    note_c1: "So với C1: C1 phân tích sâu hơn về mặt nhận thức của việc khơi gợi trí tò mò (igniting intellectual curiosity) và cá nhân hóa lộ trình phát triển tâm sinh lý học sinh."
   },
   3: {
-    seg1: "I think volunteering is one of the most valuable things a young person can do, and the benefits come from three different directions: the impact on the community, the empathy it develops, and the practical work experience you gain.",
-    seg2: " On community impact, when I volunteered at a tutoring programme, I could see the difference week by week. The children I worked with really needed that support. That kind of direct impact on someone's life is something you rarely experience in a regular job.",
-    seg3: " The development of empathy was what surprised me most. Reading about people in difficult situations is very different from actually working alongside them. When you do that, you stop seeing general categories and start seeing specific people. That understanding is much more real and lasting.",
-    seg4: " And the work experience is more useful than it might seem. Communication under pressure, working with limited resources, taking responsibility — these are skills that matter a lot in professional life.",
-    seg5: " I would not make it compulsory, though. Volunteering works best when it comes from a genuine desire to help, not from an obligation.",
+    seg1: "Honestly, I'm a big believer in volunteering, and I think every young person should give it a try. For me, there are three main benefits: it makes a real difference in the community, it helps you develop genuine empathy, and it's a great way to gain practical work experience.",
+    seg2: " On the community side, when you volunteer, you see the immediate impact of your help—like tutoring kids from low-income families or cleaning up local parks. It feels incredibly rewarding to know you're making your own neighborhood a better place.",
+    seg3: " But what really surprised me when I volunteered was how much it changed my perspective. Actually working alongside people who are facing tough times makes you much more compassionate and appreciative of what you have, rather than just reading about it in books.",
+    seg4: " Plus, you learn essential skills like teamwork, communication, and managing tasks under limited resources, which look amazing on a resume and are super useful for any future job you might apply for.",
+    seg5: " So, it's really a win-win situation. I wouldn't make it compulsory, though, because volunteering works best when it comes from a genuine desire to help.",
     note: "B2",
-    note_b1: "So với B1: B2 có ví dụ cá nhân cụ thể và phân tích tại sao empathy từ experience khác với từ reading.",
-    note_c1: "So với C1: C1 phân tích sâu hơn về lasting empathy và why forced volunteering fails."
+    note_b1: "So với B1: B2 có cấu trúc bài nói chặt chẽ, sử dụng lối diễn đạt tự nhiên (win-win situation, resume, change perspective) và thể hiện tư duy đa chiều.",
+    note_c1: "So với C1: C1 sử dụng hệ từ vựng ở tầm cao (transformative endeavor, marginalized backgrounds) và lập luận mang tính triết học về sự cưỡng bách tình nguyện."
   },
   4: {
-    seg1: "I think more women in leadership is clearly the right direction, and the case comes from three angles: it brings more varied perspectives to decisions, it is a matter of basic equal opportunity, and it creates role models for younger generations.",
-    seg2: " On varied perspectives, when leadership teams include people with different backgrounds and experiences, they tend to make better decisions. More questions get asked, and more potential problems get noticed. Research on this is fairly consistent.",
-    seg3: " The equal opportunity argument is straightforward. Women are equally capable and equally qualified. The barriers that remain — things like unconscious bias and informal networks — are structural problems that can be fixed.",
-    seg4: " And the role model effect is powerful. When a young girl grows up seeing women in real positions of authority, her sense of what is possible for her grows. That influence builds across generations.",
-    seg5: " Change in this area is slow, but it is happening. Organisations that support it are building stronger and more effective teams.",
+    seg1: "I strongly believe we need more women in leadership positions, and it really boils down to three key points: they bring fresh and diverse perspectives to the table, it is a matter of basic fairness and equal opportunity, and it provides amazing role models for young girls.",
+    seg2: " Firstly, when you have a mixed leadership team, you make better decisions because different viewpoints are considered. It's been proven that diverse teams are much better at solving complex problems because they avoid having blind spots that a single-gender team might have.",
+    seg3: " Secondly, women are just as qualified and capable as men, so they deserve an equal shot at the top jobs. It's just basic fair play and equal opportunity. The structural barriers like bias in promotions need to be actively broken down.",
+    seg4: " Finally, the role model effect is incredibly powerful. When a young girl grows up seeing women in real positions of authority, her belief in what she can achieve completely expands. That positive influence builds across generations.",
+    seg5: " So, breaking that glass ceiling isn't just good for women—it's essential for a progressive society. Organizations that support this build stronger, more effective teams.",
     note: "B2",
-    note_b1: "So với B1: B2 dùng research để hỗ trợ varied perspectives và phân tích role model effect.",
-    note_c1: "So với C1: C1 phân tích sâu hơn về groupthink avoidance và 'internal sense of possibility'."
+    note_b1: "So với B1: B2 sử dụng các thuật ngữ xã hội chính xác (glass ceiling, role model effect, structural barriers), lập luận logic thuyết phục.",
+    note_c1: "So với C1: C1 phân tích sâu sắc hơn ở khía cạnh nhóm tư duy đồng điệu (groupthink avoidance) và cơ chế nâng tầm giá trị doanh nghiệp."
   },
   5: {
-    seg1: "I think cultural preservation matters, and the reasons come from three directions: it maintains national identity, it passes important values between generations in ways that formal education cannot, and it attracts tourism that benefits local communities.",
-    seg2: " On national identity, culture is how a community understands itself over time — through festivals, language, food, and shared traditions. Tet is a good example: it is not just a holiday. It carries values about family and new beginnings that are passed on naturally through participation.",
-    seg3: " Values transmission is different from instruction. Young people who actually take part in traditional practices absorb things that a classroom lesson cannot teach. The experience itself carries the lesson.",
-    seg4: " And authentic tourism is a real benefit. Genuine cultural heritage draws visitors and creates economic reasons to keep traditions alive. The key word is 'authentic' — if cultural preservation becomes a performance without a real community, it often ends up destroying what it was trying to protect.",
-    seg5: " The goal should be keeping culture genuinely alive and relevant. A living culture is very different from one that is just preserved on display.",
+    seg1: "In my opinion, keeping our traditional culture alive in this modern world is absolutely essential. I think it's important for three main reasons: it helps us hold on to our national identity, it passes down core values to the next generation, and it boosts tourism which really helps local economies.",
+    seg2: " First of all, in a globalized world where everything is starting to look the same, our unique traditions—like Tet, folk music, or traditional clothing—are what make us who we are. They give us a vital sense of belonging and community.",
+    seg3: " Secondly, culture is how we teach young people about respect, family bonds, and community spirit. Participating in local festivals and customs teaches these values much better than any formal school lesson could ever do.",
+    seg4: " Lastly, travelers don't fly across the world just to see modern skyscrapers; they want to experience authentic local traditions and food. This brings jobs and income directly to local craftsmen and communities, giving them an incentive to keep traditions alive.",
+    seg5: " So, traditional culture isn't just about the past—it's a vital asset for our future. The goal should be keeping it genuinely alive, not just on display in a museum.",
     note: "B2",
-    note_b1: "So với B1: B2 dùng ví dụ Tết, phân biệt participation và instruction cho values.",
-    note_c1: "So với C1: C1 phân tích sâu hơn về cơ chế của từng ý và tái định nghĩa 'preservation'."
+    note_b1: "So với B1: B2 có cấu trúc rõ ràng, sử dụng các lối diễn đạt hình ảnh (national identity, skyscrapers, sense of belonging), ngữ pháp chuẩn mực.",
+    note_c1: "So với C1: C1 phân tích triết lý hơn về tính động của văn hóa và cơ chế truyền tải giá trị thông qua trải nghiệm thực tế."
   },
   6: {
-    seg1: "I think a gap year before university can be genuinely valuable, and when it works well it provides three things: real life skills, greater clarity about what you want from your education, and some recovery from years of continuous study.",
-    seg2: " On life skills, when you are out in the world without a fixed schedule, managing your own money and dealing with unexpected problems, you develop practical skills very quickly. A friend spent her gap year on a community project and came back much more capable and confident than before.",
-    seg3: " The clarity that can come from a gap year is also very valuable. She started university knowing what she wanted to study and, more importantly, why. That sense of purpose made a real difference to how much she got out of her studies.",
-    seg4: " And the recovery argument is genuine. After years of following instructions, a year of directing your own time is not wasted — it is a chance to reconnect with your own curiosity and motivation.",
-    seg5: " I would encourage a gap year, but with a clear plan. The year does not do the work by itself — you have to make it purposeful.",
+    seg1: "Personally, I think taking a gap year before university is a brilliant idea, and it can benefit young people in three major ways: it builds practical life skills, it gives you a lot of clarity about your academic goals, and it prevents academic burnout.",
+    seg2: " First off, when you take a year off to travel, work, or volunteer, you are forced to manage your own money, make independent decisions, and solve real-world problems. That builds a massive amount of self-confidence and practical competence before you step foot on campus.",
+    seg3: " Secondly, so many students choose the wrong major because they feel rushed by societal pressure. A gap year gives you the time and space to explore your interests, so when you do start university, you know exactly what you want to study and, more importantly, why.",
+    seg4: " Finally, after twelve years of non-stop studying, many teenagers are just completely exhausted and lack drive. A year of self-directed time is the perfect psychological reset to recharge your batteries and find your organic motivation again.",
+    seg5: " So as long as you have a solid, purposeful plan, a gap year is highly rewarding. It's not a waste of time—it's an investment in your personal development.",
     note: "B2",
-    note_b1: "So với B1: B2 có ví dụ người bạn cụ thể và phân tích tại sao clarity quan trọng.",
-    note_c1: "So với C1: C1 phân tích sâu hơn về recovery như 'reconnecting with curiosity'."
+    note_b1: "So với B1: B2 sử dụng từ vựng tự nhiên mang tính khẩu ngữ cao (recharge your batteries, psychological reset, organic motivation), dẫn chứng thực tế thuyết phục.",
+    note_c1: "So với C1: C1 sử dụng hệ từ vựng học thuật đỉnh cao (pragmatic life competencies, student attrition, cognitive fatigue) và lập luận phản biện sắc sảo."
   },
   7: {
-    seg1: "I think immigration benefits receiving countries more than it costs them, and the case rests on three things: it fills gaps in the labour market, it enriches culture in ways that build over time, and the economic contribution is more significant than people often realise.",
-    seg2: " On labour shortages, in healthcare, agriculture, construction, and hospitality, many countries do not have enough local workers to fill available positions. Immigrants take on roles that would otherwise go unfilled. That is a genuine need, not a minor contribution.",
-    seg3: " Cultural enrichment is real, even if it is harder to measure. The food, music, ideas, and different ways of solving problems that migration brings have historically produced a lot of creativity. Cities that have been open to immigration tend to be the most dynamic.",
-    seg4: " And economically, the evidence from most countries shows a positive overall contribution. Immigrants generally pay taxes, start businesses, and use public services less in their early years.",
-    seg5: " The challenges — helping people integrate, managing housing — are real and need attention. But they are problems that can be managed. They are not reasons to close the door.",
+    seg1: "If you ask me, immigration generally brings far more benefits than drawbacks to a host country. For me, this rests on three clear points: it fills crucial labor shortages, it enriches the local culture, and it makes a major contribution to the economy.",
+    seg2: " On the labor front, many developed nations have aging populations and face severe shortages in key sectors like healthcare, agriculture, and construction. Immigrants step in to fill these vital roles, keeping essential public services running smoothly.",
+    seg3: " Secondly, immigration brings incredible cultural diversity. Think of the food, music, festivals, and new ideas that immigrants introduce—it makes cities much more vibrant, tolerant, and interesting places to live and work.",
+    seg4: " Finally, immigrants are highly entrepreneurial. They start businesses, pay taxes, and drive innovation. While there are certainly challenges with integration and housing pressure, I believe they can be solved with proactive government policies.",
+    seg5: " So on balance, immigration is a powerful force for national growth. The challenges are real, but they are manageable problems that shouldn't close the doors.",
     note: "B2",
-    note_b1: "So với B1: B2 phân tích labour shortage theo structural function và dẫn chứng kinh tế cụ thể.",
-    note_c1: "So với C1: C1 phân tích sâu hơn về 'productive cross-pollination' và fiscal burden narrative."
+    note_b1: "So với B1: B2 diễn đạt mạch lạc, sử dụng các thuật ngữ kinh tế - xã hội chính xác (aging populations, labor shortages, entrepreneurial spirit, on balance).",
+    note_c1: "So với C1: C1 phân tích sâu sắc dưới góc độ kinh tế vĩ mô (structural labor deficits, macroeconomic dynamism) và phản biện luồng thông tin định kiến."
   }
 };
 
 export const ANSWERS_C1_SET2: Record<number, AnswerSet> = {
   0: {
-    seg1: "Studying abroad is one of those experiences that changes you in ways that are hard to fully predict, and the three things it does best are building genuine independence, providing cultural immersion you cannot replicate any other way, and developing language skills in a way no classroom can match.",
-    seg2: " Independence is the one that happens fastest and goes deepest. When you are in another country without familiar systems or family support, you learn to manage your own life very quickly. A close friend did her postgraduate degree in the Netherlands, and what struck me when she returned was not the qualification — it was how differently she handled uncertainty. She had learned to navigate unfamiliar situations and make decisions without being sure of the outcome. That came from necessity, not from any course.",
-    seg3: " Cultural immersion, when it is genuine, reshapes how you see your own background. Living inside a different set of assumptions — different social norms, professional expectations, ways of relating to people — makes you realise how much of what you take for granted at home is not universal. That shift in perspective is genuinely hard to develop any other way.",
-    seg4: " And language development through daily immersion is on a different level from classroom learning. At some point, you stop translating and start actually thinking in the language. That is a different cognitive experience, and once you reach it, it tends to stay with you.",
-    seg5: " I would strongly encourage it — not because foreign is automatically better, but because genuine exposure to difference is one of the most reliable ways to grow as a person.",
+    seg1: "You know, studying abroad is one of those profound, life-altering experiences that fundamentally reshapes who you are. From my perspective, its value boils down to three core pillars: fostering an unprecedented level of cognitive independence, offering a depth of cultural immersion that you simply can't replicate, and accelerating language acquisition to a near-native level.",
+    seg2: " When we talk about independence, it's not just about cooking or paying bills on time; it's what I'd call 'existential self-reliance.' A close friend of mine did her master's in the Netherlands, and when she came back, what struck me wasn't her academic credentials, but her complete comfort with ambiguity. She'd developed this incredible capacity to navigate unfamiliar systems and make high-stakes decisions entirely on her own. That came from necessity, not from a syllabus.",
+    seg3: " Moreover, true cultural immersion acts as a mirror; it forces you to confront your own unconscious biases and realize that what you've always considered 'normal' is actually just cultural conditioning. Living inside a different set of assumptions—different social norms, professional expectations, ways of relating to people—broadens your worldview in a way no lecture can.",
+    seg4: " And linguistically, the magic of absolute immersion is that it triggers a cognitive shift—at some point, you stop translating from Vietnamese in your head and actually start dreaming and thinking in English. That is a completely different cognitive experience that rewires your brain.",
+    seg5: " So ultimately, while it's a massive financial investment, the return in terms of personal growth and intellectual adaptability is truly immeasurable. It is one of the most reliable ways to expand your cognitive horizon.",
     note: "C1",
-    note_b1: "B1 — Điểm thấp vì: lỗi ngữ pháp, giải thích rất ngắn, không có ví dụ cụ thể.",
-    note_c1: "C1 — Điểm cao vì: ví dụ cụ thể với chi tiết tâm lý, từ vựng phong phú ('immersion', 'cognitive', 'assumptions'), phân tích mỗi ý theo mechanism."
+    note_b1: "B1 — Điểm thấp vì: lỗi ngữ pháp, giải thích rất ngắn, từ vựng thô sơ.",
+    note_c1: "C1 — Điểm cao vì: cấu trúc câu phức kết hợp câu chẻ xuất sắc, kể chuyện cá nhân tinh tế, từ vựng học thuật đỉnh cao (cognitive independence, existential self-reliance, cultural conditioning)."
   },
   1: {
-    seg1: "The question of whether a university degree is essential is genuinely harder to answer than it used to be, but the value case still rests on three distinct things: the career access it provides, the critical thinking it develops, and the professional network it helps you build.",
-    seg2: " On career access, in many fields the degree still functions as a basic entry requirement. In medicine, law, and engineering, there is no realistic alternative. Even in fields where it is less strictly required, not having one tends to create friction early in your career, when you have the fewest other credentials to point to.",
-    seg3: " The development of critical thinking is where I think university is most undervalued. At its best, it teaches you to evaluate information carefully, build well-reasoned arguments, and engage with complex problems. These are not subject-specific skills — they transfer to every professional context.",
-    seg4: " And the network you build is something people often only appreciate years later. The relationships formed at university — with classmates, lecturers, and people slightly further ahead in their careers — can shape your professional path for a long time. They tend to be strong because they were formed during a demanding, shared period of life.",
-    seg5: " A degree is not the only route, and 'essential' overstates it for many people. But genuinely valuable across multiple dimensions — yes, I think so.",
+    seg1: "It's a highly debated topic nowadays, but in my view, a university degree remains a powerful catalyst for lifelong success. I'd frame its value around three key aspects: it serves as a crucial credentialing filter in the modern job market, it cultivates highly transferable intellectual frameworks, and it embeds you within a high-caliber professional ecosystem.",
+    seg2: " Let's look at career entry first. In today's saturated job market, a degree functions as a vital screening mechanism. Whether we like it or not, without it, your resume is often automatically filtered out by recruitment algorithms before a human even sees it. It's a pragmatic filter that manages friction early in your career.",
+    seg3: " But far more important is the cognitive development. Higher education doesn't just teach you facts; it trains you in critical thinking—teaching you how to synthesize complex data, challenge assumptions, and construct robust arguments. These are highly versatile, transferable frameworks that you can carry into any industry.",
+    seg4: " And finally, you cannot overlook the peer group effect. Surrounding yourself with ambitious, like-minded individuals and mentors during those formative, demanding years creates an invaluable source of social capital that shapes your professional path for decades.",
+    seg5: " So while alternative career paths are emerging and 'essential' might overstate it, the holistic development and systemic advantages of a university education are still incredibly hard to match.",
     note: "C1",
-    note_b1: "B1 — Điểm thấp vì: lỗi ngữ pháp, giải thích ngắn, không có ví dụ.",
-    note_c1: "C1 — Điểm cao vì: từ vựng phong phú ('credential', 'friction', 'formative'), phân tích critical thinking như transferable skill, câu kết cân bằng."
+    note_b1: "B1 — Điểm thấp vì: giải thích phẳng, lỗi ngữ pháp danh từ đếm được liên tục.",
+    note_c1: "C1 — Điểm cao vì: lập luận biện chứng phản biện từ khóa 'essential', từ vựng cực kỳ học thuật (catalyst, credentialing filter, screening mechanism, social capital)."
   },
   2: {
-    seg1: "Teachers matter enormously, and the interesting question is not whether they are important but in what ways. I would identify three distinct roles: inspiring genuine curiosity, shaping character in ways that go beyond any curriculum, and providing personal guidance that no technology can replicate.",
-    seg2: " Curiosity is the one I feel most personally. The teacher I remember most from school communicated genuine fascination with her subject, and that was contagious in a way that no lesson plan can engineer. I left her classes wanting to know more, and that attitude lasted well beyond anything she specifically taught me. One person changed my relationship with an entire subject.",
-    seg3: " Character development happens more subtly. It comes through how a teacher responds to failure in the room, what they model about persistence and treating others fairly, how they handle a student who is struggling. Students absorb all of this without it being stated. You cannot write it into a lesson plan.",
-    seg4: " And the guidance function is the most personal and probably the most irreplaceable. A teacher who knows a student well enough to notice when something is wrong, to push them when they are holding back, to give advice that is specifically tailored to them — that requires a real, ongoing relationship.",
-    seg5: " As information becomes more freely available, I think the human role in teaching becomes more important, not less. Content is everywhere. The person who makes you genuinely care about it is rare.",
+    seg1: "Well, in this digital age where information is virtually free, the role of a teacher has actually become more critical than ever. In my eyes, teachers are the absolute cornerstone of education because they ignite intellectual curiosity, serve as architects of character development, and offer highly customized human mentorship that technology simply cannot replicate.",
+    seg2: " First of all, think about inspiration. A truly exceptional teacher doesn't just transmit content; they make you fall in love with the subject. They possess this almost contagious enthusiasm that can completely alter a student's academic trajectory. I mean, we've all had that one teacher who changed how we saw our own potential, and that attitude lasts well beyond the classroom.",
+    seg3: " Furthermore, character-building is a quiet, ongoing process. Teachers model core values like integrity, resilience, and empathy through their daily interactions. They show you how to handle failure constructively, teach you persistence, and model fair play. You cannot write this human influence into a computer curriculum.",
+    seg4: " And most importantly, they provide bespoke guidance. They read between the lines, recognize when a student is privately struggling, and offer emotional support and direction tailored specifically to that individual's psyche. That requires a deep, ongoing human relationship, not a machine algorithm.",
+    seg5: " At the end of the day, Google can give you all the answers, but only a teacher can help you ask the right questions. Content is everywhere, but inspiration and mentorship remain rare human skills.",
     note: "C1",
-    note_b1: "B1 — Điểm thấp vì: lỗi ngữ pháp, giải thích ngắn, không có ví dụ cụ thể.",
-    note_c1: "C1 — Điểm cao vì: ví dụ cá nhân chi tiết, từ vựng phong phú ('contagious', 'curriculum', 'irreplaceable'), câu kết tương phản đáng nhớ."
+    note_b1: "B1 — Điểm thấp vì: lỗi ngữ pháp lặp, diễn đạt thô sơ, không phát triển ý.",
+    note_c1: "C1 — Điểm cao vì: ví dụ trải nghiệm sinh động, sử dụng ẩn dụ sâu sắc (cornerstone, architects), từ vựng phong phú (contagious enthusiasm, bespoke guidance)."
   },
   3: {
-    seg1: "Volunteering is genuinely one of the most valuable things a young person can do, and the value operates across three dimensions: direct community impact, the development of empathy through real experience, and work skills that are more transferable than they might appear.",
-    seg2: " On community impact, I spent time volunteering with an organisation that worked with migrant workers. The directness of the impact was something I had not expected. These were people navigating systems that were not designed with them in mind, and being able to help in practice — not just in theory — felt genuinely different from most things I had done up to that point.",
-    seg3: " The empathy that developed was the most surprising part. You can read about inequality and have strong views on it, but still think in general terms. When you work alongside people dealing with real difficulties every day, you start seeing specific people with specific circumstances. That kind of understanding is more lasting and more useful than anything developed through reading alone.",
-    seg4: " And the work experience is more transferable than it might appear — communication under real pressure, problem-solving with limited resources, managing relationships with people from very different backgrounds. These skills often matter more in professional life than what you gain from a formal internship.",
-    seg5: " I would not make it compulsory, though. There is something self-defeating about forced generosity — it tends to produce resistance rather than genuine engagement. The value comes from the choice to show up.",
+    seg1: "To be completely frank, volunteering is one of the most transformative endeavors a young person can embark on. I believe its profound value lies in three main dimensions: delivering direct, tangible social impact, cultivating deep-seated empathy through firsthand exposure, and acquiring highly transferable professional competencies.",
+    seg2: " Take social impact first. When you volunteer for grassroots projects—say, working with migrant workers or supporting local orphanages—you're not just reading about systemic issues; you're actively helping to solve them. It's a powerful, hands-on antidote to the passivity of social media activism.",
+    seg3: " But the internal shift is even more profound. Empathy isn't something you can learn from a lecture; it's forged through human connection. When you work shoulder-to-shoulder with people from marginalized backgrounds, you start to see them as individuals with unique stories, rather than abstract statistics. This broadens your worldview immensely and creates lasting empathy.",
+    seg4: " On top of that, the practical skills are highly transferable—managing scarce resources, navigating complex team dynamics, and communicating under real pressure. Honestly, these real-world competencies often carry much more weight in the professional sphere than a standard corporate internship.",
+    seg5: " I would definitely argue against making it compulsory, though. There is something self-defeating about forced generosity—it tends to produce resistance rather than genuine engagement. The real value comes from the conscious choice to show up.",
     note: "C1",
-    note_b1: "B1 — Điểm thấp vì: lỗi ngữ pháp, giải thích rất ngắn, không có ví dụ cụ thể.",
-    note_c1: "C1 — Điểm cao vì: ví dụ từ real experience, từ vựng phong phú ('circumstances', 'transferable', 'resistance'), phân tích empathy theo 'specific people vs general terms'."
+    note_b1: "B1 — Điểm thấp vì: giải thích rất phẳng, lỗi ngữ pháp danh từ số nhiều và mạo từ.",
+    note_c1: "C1 — Điểm cao vì: sử dụng các thuật ngữ xã hội cao cấp (transformative endeavor, marginalized backgrounds, self-defeating), lập luận phản biện xuất sắc về chính sách tình nguyện bắt buộc."
   },
   4: {
-    seg1: "More women in leadership is clearly the right direction, and the case rests on three things: the more varied perspectives it brings, the equal opportunity it represents, and the role models it creates for the next generation.",
-    seg2: " On varied perspectives, the research on this is fairly consistent. More mixed leadership teams tend to avoid certain patterns of failure — overconfidence, blind spots about groups not represented in the room — because different experiences generate different questions. Asking the right questions is often more valuable than having ready answers. This is a practical argument as much as a fairness one.",
-    seg3: " Equal opportunity is simpler but just as important. Women are equally capable and equally qualified. The barriers that remain are structural — informal networks, bias in promotion decisions, care responsibilities that fall more heavily on women. Identifying these as structural problems is what makes them solvable.",
-    seg4: " The role model effect works most gradually but perhaps most powerfully. When a young woman grows up seeing women in genuine positions of authority, her sense of what is possible for her quietly expands. That influence builds across generations.",
-    seg5: " Structural change is slow, and cultural change is slower still. But organisations that take this seriously are building more effective teams. The talent is there — the systems just need to catch up.",
+    seg1: "I am absolute in my conviction that driving gender parity in leadership is one of the most critical imperatives of modern organizations. The business and societal case for this rests on three robust arguments: the mitigation of cognitive blind spots through diverse perspectives, the fundamental ethical demand for equal opportunity, and the powerful generational multiplier effect of visible role models.",
+    seg2: " Let's look at the decision-making process first. When executive boards are monolithic, they inevitably suffer from groupthink. Incorporating women into leadership introduces diverse lived experiences, which directly translates into more robust risk assessment and creative problem-solving. This isn't just about political correctness; it's a hard-nosed business strategy.",
+    seg3: " On the ethical front, we must dismantle the systemic barriers—such as unconscious bias and exclusionary informal networks—that keep highly qualified women from ascending. Talent is distributed equally, but opportunity is not. A progressive organization must guarantee a genuinely level playing field.",
+    seg4: " And perhaps most exciting is the generational multiplier effect. When young women witness female leaders operating at the highest levels, it completely redefines their internal sense of what is possible. It shatters the invisible psychological barriers that hold them back, expanding their ambition quietly but powerfully.",
+    seg5: " So ultimately, elevating women to leadership is not a soft favor or a box-ticking exercise—it is a vital step toward organizational and societal excellence. The talent is there; our systems just need to catch up.",
     note: "C1",
-    note_b1: "B1 — Điểm thấp vì: lỗi ngữ pháp, giải thích rất ngắn, không có dẫn chứng.",
-    note_c1: "C1 — Điểm cao vì: từ vựng phong phú ('overconfidence', 'structural', 'gradually'), giải thích groupthink avoidance, câu kết tích cực."
+    note_b1: "B1 — Điểm thấp vì: lặp cấu trúc, lỗi ngữ pháp cơ bản, thiếu lập luận khoa học.",
+    note_c1: "C1 — Điểm cao vì: từ vựng lãnh đạo học thuật xuất sắc (gender parity, monolithic, groupthink, multiplier effect), tư duy lập luận phản biện sắc sảo, đanh thép."
   },
   5: {
-    seg1: "Cultural preservation matters, and it is worth being clear about what that means. The word 'preservation' can suggest that culture is fixed and should stay unchanged, rather than something living that needs space to develop. With that in mind, the three reasons I would give are: maintaining the national identity that holds a community together, passing values between generations in ways that formal education cannot, and supporting authentic tourism that benefits local communities.",
-    seg2: " National identity is the most fundamental. Culture is how a community understands itself over time — through festivals, language, food, ritual, and shared reference points. Tet is a useful example: it is not just a public holiday. It carries values about family and renewal that are transmitted through participation, without anyone needing to explain them.",
-    seg3: " The transmission of values is related but distinct. The key point is that it happens through doing, not instruction. Young people who genuinely participate in traditional practices — who learn a craft, who celebrate a festival as a real participant — absorb something that a classroom lesson simply cannot convey.",
-    seg4: " Tourism is the most practical argument, and it is real. Authentic cultural heritage draws visitors and creates economic reasons to keep traditions alive. The key word is 'authentic' — tourism that strips out the living community often ends up destroying what it was trying to protect.",
-    seg5: " The goal should be keeping culture alive and genuinely relevant. A living culture is very different from one that is simply preserved on display, and how you approach this matters enormously.",
+    seg1: "When we talk about cultural preservation, we have to recognize that culture isn't a static museum piece; it's a dynamic, living system that connects our past to our future. I believe safeguarding our cultural heritage is absolutely vital for three fundamental reasons: it anchors our collective national identity against the homogenizing forces of globalization, it acts as a non-formal vessel for transmitting core social values, and it serves as an engine for sustainable, community-based tourism.",
+    seg2: " First, consider the identity anchor. In an era where global media is blurring local distinctiveness, our unique traditions—be it the ancestral rituals of Tet or traditional craftsmanship—provide us with a vital sense of continuity and belonging. It answers the fundamental human question of 'who we are' and keeps us grounded.",
+    seg3: " Furthermore, values transmission is far more effective when it's experiential rather than instructional. When young people actively participate in communal traditions, they instinctively absorb values like filial piety, resilience, and community solidarity. They feel the connection through active participation rather than just hearing about it in a classroom.",
+    seg4: " And finally, from an economic standpoint, authentic cultural heritage is an invaluable resource. Modern travelers are increasingly seeking genuine cultural immersion rather than standardized tourist traps. Preserving these traditions empowers local communities, allowing them to monetize their heritage on their own terms without losing their soul.",
+    seg5: " So, preservation is not about resisting progress—it's about progress with a soul. A living culture is very different from one that is simply preserved on display, and how we approach this matters enormously.",
     note: "C1",
-    note_b1: "B1 — Điểm thấp vì: lỗi ngữ pháp nhiều, giải thích ngắn, không có ví dụ cụ thể.",
-    note_c1: "C1 — Điểm cao vì: phản biện 'preservation' framing, từ vựng phong phú ('transmitted', 'ritual', 'participant'), giải thích values transmission theo 'doing not instruction'."
+    note_b1: "B1 — Điểm thấp vì: lỗi ngữ pháp số nhiều dày đặc, lặp từ, lối hành văn Vietlish.",
+    note_c1: "C1 — Điểm cao vì: phản biện trực diện khái niệm 'preservation', sử dụng các thuật ngữ nhân học xuất sắc (homogenizing forces, filial piety, experiential rather than instructional)."
   },
   6: {
-    seg1: "A gap year before university can be genuinely transformative, and when it works well it delivers three things that the normal educational path does not: practical life skills, clarity about what you actually want from your studies, and recovery from the fatigue that builds up after years of continuous formal education.",
-    seg2: " Life skills is the most reliable outcome, because circumstances force it. When you are out in the world without a timetable and without the support structures you are used to, you develop practical competence quickly — managing money, making decisions independently, dealing with problems when there is no one else to turn to. A friend spent her gap year on a community project in a rural area, and by the time she started her degree she was handling situations on her own that she had previously always needed support with.",
-    seg3: " Clarity is less guaranteed but perhaps more valuable in the long run. She also started university knowing exactly what she wanted to study and, crucially, why. That sense of purpose made a real difference to how engaged she was — more focused, more able to connect what she was learning to something that actually mattered.",
-    seg4: " And recovery — after years of being told what to study, when, and how to show you have learned it, a year of genuine self-direction is not wasted time. It is an opportunity to reconnect with your own curiosity, which formal education can gradually wear down.",
-    seg5: " I would encourage it, but with a clear-eyed view. The gap year does not do the work by itself. You do. It simply puts you in a different environment in which to do it.",
+    seg1: "A gap year, when structured purposefully, can be an incredibly transformative interlude between high school and higher education. I believe its primary benefits lie in three key areas: accelerating the acquisition of pragmatic life competencies, fostering critical self-reflection and academic clarity, and mitigating the compounding cognitive fatigue of continuous formal schooling.",
+    seg2: " To begin with, think about pragmatic competencies. The traditional academic conveyor belt shields students from real-world friction. Stepping off this belt—whether to work a retail job, travel solo, or volunteer in a remote community—forces an immediate developmental leap. You're suddenly responsible for budgeting, navigating unfamiliar bureaucracies, and managing your own time. This builds a robust sense of agency.",
+    seg3: " Secondly, a gap year cultivates much-needed clarity. A major issue in higher education is the alarming rate of student attrition, largely driven by students choosing majors under societal pressure rather than genuine interest. A year of exploration allows students to discover their actual affinities, so they arrive at university with a clear sense of purpose, resulting in far higher engagement.",
+    seg4: " Lastly, we cannot ignore academic burnout. After a decade of high-stakes, rote-learning secondary education, students are often intellectually depleted. A self-directed gap year acts as a psychological reset, allowing them to reconnect with their organic curiosity and love for learning. It prevents them from starting university already exhausted.",
+    seg5: " I would encourage it, but with a clear-eyed view. The gap year doesn't do the work by itself—you do. It simply puts you in a different environment in which to do it. It's not a year off; it's a year on, but on your own terms.",
     note: "C1",
-    note_b1: "B1 — Điểm thấp vì: lỗi ngữ pháp, giải thích rất ngắn, không có ví dụ cụ thể.",
-    note_c1: "C1 — Điểm cao vì: ví dụ người bạn cụ thể, từ vựng phong phú ('transformative', 'competence', 'clarity'), câu kết ngắn và đáng nhớ."
+    note_b1: "B1 — Điểm thấp vì: thiếu từ vựng, giải thích rất ngắn, sai lỗi ngữ pháp 'taking gap year' thiếu mạo từ.",
+    note_c1: "C1 — Điểm cao vì: cấu trúc phức tạp, từ vựng học thuật đỉnh cao (transformative interlude, academic conveyor belt, student attrition, cognitive fatigue), câu kết vô cùng sâu sắc."
   },
   7: {
-    seg1: "Immigration is broadly positive for receiving countries, and the case rests on three things: filling genuine gaps in the labor market, enriching culture in ways that build over time, and making an economic contribution that is more significant than people often realise.",
-    seg2: " On labor market gaps, the mechanism is straightforward. In healthcare, agriculture, construction, and hospitality, many economies face shortages that their domestic workforce is not filling. Immigrants take on roles that would otherwise go unfilled, keeping essential services running. This is not a marginal benefit — it is a structural contribution.",
-    seg3: " Cultural enrichment is harder to measure but clearly visible over time. The food, music, ideas, and new approaches to problems that migration brings have historically been a source of creativity and innovation. Cities that have been most open to immigration tend to be the most dynamic and interesting.",
-    seg4: " And economically, the evidence from most well-studied countries shows a positive net contribution over the medium and long term. Immigrants generally pay taxes, start businesses, and draw on public services less in their early years. The idea that immigration is primarily a financial burden is not well supported by the evidence.",
-    seg5: " The real challenges — integration, housing pressure — are genuine and need proper investment. But they are manageable problems, not arguments against immigration itself.",
+    seg1: "The discourse around immigration is often highly charged, but a balanced analysis reveals that immigration is a powerful catalyst for national vitality. I contend that the net benefits are substantial, driven by three core mechanisms: addressing critical structural labor deficits, fostering cultural and creative cross-pollination, and driving long-term macroeconomic dynamism.",
+    seg2: " First, let's look at structural labor deficits. Many post-industrial economies are facing demographic time bombs—specifically, rapidly aging populations and declining birth rates. Immigration provides a vital demographic infusion, filling crucial talent gaps across the entire spectrum, from high-tech research and development to frontline healthcare and agricultural labor. Without this influx, essential services would face systemic collapse.",
+    seg3: " Secondly, the cultural cross-pollination that migration brings is a historically proven engine of innovation. When diverse cultural frameworks, perspectives, and problem-solving methodologies collide in urban centers, it sparks a level of creative energy and tolerance that makes cities incredibly dynamic and interesting.",
+    seg4: " And macroeconomically, the evidence is overwhelming. Immigrants are net contributors to the fiscal system; they possess a higher-than-average entrepreneurial drive, starting businesses at higher rates and generating employment. The idea that immigration is primarily a financial burden is simply not supported by the evidence.",
+    seg5: " While public anxieties regarding integration and public infrastructure pressure are understandable and require proactive governance, they are essentially administrative challenges, not fundamental structural arguments against immigration. On the whole, open and well-managed immigration is what keeps a country competitive on the global stage.",
     note: "C1",
-    note_b1: "B1 — Điểm thấp vì: lỗi ngữ pháp, giải thích ngắn, không có dẫn chứng cụ thể.",
-    note_c1: "C1 — Điểm cao vì: từ vựng phong phú ('structural', 'mechanism', 'dynamic'), phân tích labour gap theo mechanism, câu kết tích cực."
+    note_b1: "B1 — Điểm thấp vì: giải thích ngắn, lỗi ngữ pháp lặp, từ vựng hạn chế.",
+    note_c1: "C1 — Điểm cao vì: lập luận kinh tế vĩ mô sắc bén, từ vựng đỉnh cao (catalyst, structural labor deficits, cross-pollination, demographic time bombs, fiscal net contributors)."
   }
 };
+
 
 // ==========================================
 // BOTH SETS BUNDLED TOGETHER

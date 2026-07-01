@@ -1,13 +1,16 @@
 import { useState, useEffect } from "react";
 import { AnswerSet, FrameworkStep } from "../types";
 import { FRAMEWORK } from "../data";
-import { HelpCircle, Sparkles, BookOpen, Layers, Eye, EyeOff, Award, ChevronDown } from "lucide-react";
+import { HelpCircle, Sparkles, BookOpen, Layers, Eye, EyeOff, Award, ChevronDown, CheckCircle, XCircle, Volume2, Milestone } from "lucide-react";
+import { SET2_DETAILED_FEEDBACK } from "../feedbackData";
 
 interface ModelAnswerViewProps {
   answerB1: AnswerSet;
   answerB2: AnswerSet;
   answerC1: AnswerSet;
   activeTopicLabel: string;
+  activeTopicId: number;
+  activeSetId: string;
 }
 
 export default function ModelAnswerView({
@@ -15,10 +18,18 @@ export default function ModelAnswerView({
   answerB2,
   answerC1,
   activeTopicLabel,
+  activeTopicId,
+  activeSetId,
 }: ModelAnswerViewProps) {
   const [band, setBand] = useState<"C1" | "B2" | "B1">("B2");
   const [selectedStep, setSelectedStep] = useState<number>(0);
   const [highlightEnabled, setHighlightEnabled] = useState<boolean>(true);
+  const [feedbackTab, setFeedbackTab] = useState<"vocab" | "grammar" | "fluency" | "delivery">("vocab");
+
+  // Reset feedback sub-tab when topic changes
+  useEffect(() => {
+    setFeedbackTab("vocab");
+  }, [activeTopicId]);
 
   // Get active answer based on band
   const activeAnswer = band === "C1" ? answerC1 : band === "B2" ? answerB2 : answerB1;
@@ -260,67 +271,225 @@ export default function ModelAnswerView({
             Đánh giá ngữ pháp & từ vựng (Examiner Feedback)
           </span>
           
-          {band === "B1" && (
-            <div className="bg-orange-50 border border-orange-200 rounded-xl p-4 dark:bg-orange-950/20 dark:border-orange-900 text-orange-800 dark:text-orange-400">
-              <div className="flex items-center gap-1.5 mb-2.5">
-                <Award className="w-4 h-4 text-orange-600 shrink-0" />
-                <h5 className="font-sans font-bold text-xs uppercase tracking-wider">
-                  B1 — Phân tích lỗi ngữ pháp chi tiết
-                </h5>
-              </div>
-              <div className="font-sans text-xs leading-relaxed space-y-2">
-                {answerB1.note_b1.split("\n").map((line, lIdx) => {
-                  const trimmed = line.trim();
-                  if (!trimmed) return null;
-                  
-                  if (trimmed.startsWith("-")) {
-                    return (
-                      <div key={lIdx} className="flex gap-2 pl-2">
-                        <span className="text-orange-500 font-bold shrink-0">•</span>
-                        <span>{trimmed.replace(/^-\s*/, "")}</span>
-                      </div>
-                    );
-                  }
-                  
-                  return (
-                    <p key={lIdx} className={trimmed.endsWith(":") ? "font-bold text-orange-950 dark:text-orange-300 mt-2.5 first:mt-0" : ""}>
-                      {trimmed}
+          {activeSetId === "set2" && SET2_DETAILED_FEEDBACK[activeTopicId] ? (
+            <div className="flex flex-col gap-4">
+              {band === "B1" && (
+                <div className="flex flex-col gap-4">
+                  {/* Grammar errors table */}
+                  <div className="bg-orange-50/40 dark:bg-orange-950/10 border border-orange-100 dark:border-orange-900/50 rounded-2xl p-4">
+                    <div className="flex items-center gap-2 mb-3">
+                      <Award className="w-4 h-4 text-orange-600 shrink-0" />
+                      <h5 className="font-sans font-bold text-xs uppercase tracking-wider text-orange-850 dark:text-orange-400">
+                        Phân tích lỗi ngữ pháp chi tiết (Grammar Diagnostics)
+                      </h5>
+                    </div>
+                    <div className="flex flex-col gap-3">
+                      {SET2_DETAILED_FEEDBACK[activeTopicId].b1.grammar_errors.map((item, idx) => (
+                        <div key={idx} className="bg-white dark:bg-slate-900 border border-orange-100/50 dark:border-orange-950/50 p-3 rounded-xl flex flex-col gap-1.5 shadow-sm">
+                          <div className="flex items-center gap-1.5 text-xs font-medium text-red-600 dark:text-red-400">
+                            <XCircle className="w-3.5 h-3.5 shrink-0" />
+                            <span className="line-through">{item.error}</span>
+                          </div>
+                          <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                            <CheckCircle className="w-3.5 h-3.5 shrink-0" />
+                            <span>{item.correction}</span>
+                          </div>
+                          <div className="text-[11px] text-slate-500 dark:text-slate-400 font-sans mt-0.5 pl-5 border-l-2 border-slate-200 dark:border-slate-800">
+                            {item.reason}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Lexical advice */}
+                  <div className="bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+                    <div className="flex items-center gap-2 mb-2">
+                      <BookOpen className="w-4 h-4 text-indigo-600 shrink-0" />
+                      <h5 className="font-sans font-bold text-xs uppercase tracking-wider text-slate-800 dark:text-slate-200">
+                        Lời khuyên phát triển Từ vựng (Vocabulary upgrade path)
+                      </h5>
+                    </div>
+                    <p className="font-sans text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                      {SET2_DETAILED_FEEDBACK[activeTopicId].b1.lexical_advice}
                     </p>
-                  );
-                })}
-              </div>
-            </div>
-          )}
+                  </div>
+                </div>
+              )}
 
-          {band === "B2" && (
-            <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4 dark:bg-emerald-950/20 dark:border-emerald-900 text-emerald-800 dark:text-emerald-400">
-              <div className="flex items-center gap-1.5 mb-2">
-                <Award className="w-4 h-4 text-emerald-600 shrink-0" />
-                <h5 className="font-sans font-bold text-xs uppercase tracking-wider">
-                  B2 — Ưu điểm & Điểm cần bổ sung
-                </h5>
-              </div>
-              <p className="font-sans text-xs leading-relaxed flex flex-col gap-2">
-                <span>{answerB2.note_b1}</span>
-                <span className="text-[11px] opacity-80 border-t border-emerald-200/30 dark:border-emerald-800/30 pt-1.5">
-                  <strong>So với C1:</strong> {answerB2.note_c1}
-                </span>
-              </p>
-            </div>
-          )}
+              {(band === "B2" || band === "C1") && (
+                <div className="flex flex-col gap-4">
+                  {/* Secondary tabs for vocabulary, grammar, fluency, delivery */}
+                  <div className="flex flex-wrap gap-1 border-b border-slate-100 dark:border-slate-900 pb-1">
+                    {[
+                      { id: "vocab", label: "Từ vựng ghi điểm", icon: BookOpen },
+                      { id: "grammar", label: "Cấu trúc đặc sắc", icon: Layers },
+                      { id: "fluency", label: "Độ trôi chảy & Cohesion", icon: Milestone },
+                      { id: "delivery", label: "Nhấn giọng & Delivery", icon: Volume2 },
+                    ].map((tab) => {
+                      const Icon = tab.icon;
+                      const isSelected = feedbackTab === tab.id;
+                      return (
+                        <button
+                          key={tab.id}
+                          onClick={() => setFeedbackTab(tab.id as any)}
+                          className={`flex items-center gap-1.5 py-1.5 px-3 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                            isSelected
+                              ? "bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 shadow-xs"
+                              : "text-slate-500 hover:text-slate-800 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-900"
+                          }`}
+                        >
+                          <Icon className="w-3.5 h-3.5" />
+                          <span>{tab.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
 
-          {band === "C1" && (
-            <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 dark:bg-blue-950/20 dark:border-blue-900 text-blue-800 dark:text-blue-400">
-              <div className="flex items-center gap-1.5 mb-2">
-                <Sparkles className="w-4 h-4 text-blue-600 shrink-0" />
-                <h5 className="font-sans font-bold text-xs uppercase tracking-wider">
-                  C1 — Phân tích điểm ưu việt (High-level features)
-                </h5>
-              </div>
-              <p className="font-sans text-xs leading-relaxed">
-                {answerC1.note_c1}
-              </p>
+                  {/* Feedback Sub-tab Content */}
+                  <div className="min-h-[160px]">
+                    {feedbackTab === "vocab" && (
+                      <div className="grid grid-cols-1 gap-3">
+                        {SET2_DETAILED_FEEDBACK[activeTopicId][band === "B2" ? "b2" : "c1"].vocabulary_highlights.map((item, idx) => (
+                          <div key={idx} className="bg-slate-50 dark:bg-slate-900/40 border border-slate-200/60 dark:border-slate-800/60 rounded-xl p-3.5 flex flex-col gap-1.5 hover:shadow-sm transition-all animate-fade-in">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <span className="font-sans font-bold text-sm text-indigo-600 dark:text-indigo-400">
+                                {item.term}
+                              </span>
+                              <span className="font-mono text-xs text-slate-400 dark:text-slate-500 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">
+                                {item.ipa}
+                              </span>
+                            </div>
+                            <div className="text-xs font-sans text-slate-700 dark:text-slate-300">
+                              <span className="font-bold">Ý nghĩa:</span> {item.meaning}
+                            </div>
+                            <div className="text-xs font-sans text-slate-500 dark:text-slate-400 italic bg-white dark:bg-slate-950/30 p-2.5 rounded-lg border border-slate-100 dark:border-slate-900 mt-1">
+                              e.g., "{item.example}"
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {feedbackTab === "grammar" && (
+                      <div className="grid grid-cols-1 gap-3">
+                        {SET2_DETAILED_FEEDBACK[activeTopicId][band === "B2" ? "b2" : "c1"].grammar_highlights.map((item, idx) => (
+                          <div key={idx} className="bg-slate-50 dark:bg-slate-900/40 border border-slate-200/60 dark:border-slate-800/60 rounded-xl p-3.5 flex flex-col gap-1.5 hover:shadow-sm transition-all">
+                            <span className="font-sans font-bold text-sm text-emerald-600 dark:text-emerald-400">
+                              {item.structure}
+                            </span>
+                            <div className="text-xs font-sans text-slate-600 dark:text-slate-400">
+                              {item.explanation}
+                            </div>
+                            <div className="text-xs font-sans text-slate-500 dark:text-slate-400 italic bg-white dark:bg-slate-950/30 p-2.5 rounded-lg border border-slate-100 dark:border-slate-900 mt-1">
+                              e.g., "{item.example}"
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {feedbackTab === "fluency" && (
+                      <div className="bg-indigo-50/20 dark:bg-indigo-950/10 border border-indigo-100/50 dark:border-indigo-900/30 rounded-xl p-4 flex flex-col gap-3">
+                        <div className="flex items-center gap-1.5">
+                          <Milestone className="w-4 h-4 text-indigo-600" />
+                          <h6 className="font-sans font-bold text-xs uppercase tracking-wider text-indigo-950 dark:text-indigo-400">
+                            Chiến thuật liên kết ý (Cohesion strategy)
+                          </h6>
+                        </div>
+                        <ul className="list-none flex flex-col gap-2.5">
+                          {SET2_DETAILED_FEEDBACK[activeTopicId][band === "B2" ? "b2" : "c1"].fluency_coherence.map((bullet, bIdx) => (
+                            <li key={bIdx} className="text-xs text-slate-600 dark:text-slate-400 flex gap-2 pl-1 leading-relaxed">
+                              <span className="text-indigo-500 font-bold shrink-0">•</span>
+                              <span>{bullet}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+
+                    {feedbackTab === "delivery" && (
+                      <div className="bg-amber-50/30 dark:bg-amber-950/10 border border-amber-100/50 dark:border-amber-900/30 rounded-xl p-4 flex flex-col gap-3">
+                        <div className="flex items-center gap-1.5">
+                          <Volume2 className="w-4 h-4 text-amber-600" />
+                          <h6 className="font-sans font-bold text-xs uppercase tracking-wider text-amber-950 dark:text-amber-400">
+                            Lời khuyên về Phát âm & Nhấn giọng (Spoken delivery)
+                          </h6>
+                        </div>
+                        <p className="font-sans text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                          {SET2_DETAILED_FEEDBACK[activeTopicId][band === "B2" ? "b2" : "c1"].delivery_tips}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
+          ) : (
+            <>
+              {band === "B1" && (
+                <div className="bg-orange-50 border border-orange-200 rounded-xl p-4 dark:bg-orange-950/20 dark:border-orange-900 text-orange-800 dark:text-orange-400">
+                  <div className="flex items-center gap-1.5 mb-2.5">
+                    <Award className="w-4 h-4 text-orange-600 shrink-0" />
+                    <h5 className="font-sans font-bold text-xs uppercase tracking-wider">
+                      B1 — Phân tích lỗi ngữ pháp chi tiết
+                    </h5>
+                  </div>
+                  <div className="font-sans text-xs leading-relaxed space-y-2">
+                    {answerB1.note_b1.split("\n").map((line, lIdx) => {
+                      const trimmed = line.trim();
+                      if (!trimmed) return null;
+                      
+                      if (trimmed.startsWith("-")) {
+                        return (
+                          <div key={lIdx} className="flex gap-2 pl-2">
+                            <span className="text-orange-500 font-bold shrink-0">•</span>
+                            <span>{trimmed.replace(/^-\s*/, "")}</span>
+                          </div>
+                        );
+                      }
+                      
+                      return (
+                        <p key={lIdx} className={trimmed.endsWith(":") ? "font-bold text-orange-950 dark:text-orange-300 mt-2.5 first:mt-0" : ""}>
+                          {trimmed}
+                        </p>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {band === "B2" && (
+                <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4 dark:bg-emerald-950/20 dark:border-emerald-900 text-emerald-800 dark:text-emerald-400">
+                  <div className="flex items-center gap-1.5 mb-2">
+                    <Award className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <h5 className="font-sans font-bold text-xs uppercase tracking-wider">
+                      B2 — Ưu điểm & Điểm cần bổ sung
+                    </h5>
+                  </div>
+                  <p className="font-sans text-xs leading-relaxed flex flex-col gap-2">
+                    <span>{answerB2.note_b1}</span>
+                    <span className="text-[11px] opacity-80 border-t border-emerald-200/30 dark:border-emerald-800/30 pt-1.5">
+                      <strong>So với C1:</strong> {answerB2.note_c1}
+                    </span>
+                  </p>
+                </div>
+              )}
+
+              {band === "C1" && (
+                <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 dark:bg-blue-950/20 dark:border-blue-900 text-blue-800 dark:text-blue-400">
+                  <div className="flex items-center gap-1.5 mb-2">
+                    <Sparkles className="w-4 h-4 text-blue-600 shrink-0" />
+                    <h5 className="font-sans font-bold text-xs uppercase tracking-wider">
+                      C1 — Phân tích điểm ưu việt (High-level features)
+                    </h5>
+                  </div>
+                  <p className="font-sans text-xs leading-relaxed">
+                    {answerC1.note_c1}
+                  </p>
+                </div>
+              )}
+            </>
           )}
         </div>
       </div>
